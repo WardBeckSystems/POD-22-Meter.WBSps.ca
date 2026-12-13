@@ -19,11 +19,12 @@ The POD-22 has no Tap code of its own. The levels come from the browser's meter 
 | `web/pod22/colors.ts` | The segment and numeral colours, and the MXL theme set |
 | `web/pod22/svg-shell.ts` | The static SVG shell |
 | `web/pod22/range-headers.ts` | The range legends below the rows |
-| `web/pod22/ballistics.ts` | The level source, the decay filter, the peak hold and PK: the lit segments of a frame |
+| `web/pod22/ballistics.ts` | The level source, the decay filter (POD-22 rates: Type 2 = 24 dB in 3.0 s, Type 1 = 24 dB in 1.5 s), the peak hold (DIP switch BS1) and PK: the lit segments of a frame |
 | `web/pod22/dom.ts` | Finds the segment elements and changes only the segments that change |
 | `web/pod22-micro.ts` | The micro POD-22 (`Pod22Micro`, a stereo pair or one bar) and `Pod22Rack8` (eight channels, or a bar in each `[data-meter-ch]` slot) |
 | `web/pair-frame.ts` | `pairFrame`: one meter frame for a stereo pair from the ring levels (`ChannelLevels`) |
 | `web/surround-pods.ts` | The 5.1 strip (`Surround51`): three micro pairs, L R · C LFE · Ls Rs |
+| `test/check-pod22-ballistics.mjs` | Checks that BS1 turns the hold dot on and off and that the decay rates are the POD-22 rates |
 | `test/module-test.json` | The checks for `tools/module-test.mjs` (see [TEST.md](TEST.md)) |
 
 Mounted in [XTM.WBSps.ca](https://github.com/WardBeckSystems/XTM.WBSps.ca) as `POD22.WBSps.ca/`. Other module repos

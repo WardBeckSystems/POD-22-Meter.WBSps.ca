@@ -19,6 +19,8 @@ export interface Pod22RuntimeState {
   readonly extendedLed22: boolean;
   scaleMode: 'log' | 'vu' | 'peak';
   decayType: string;
+  /** DIP switch BS1: true = the peak-hold dot shows; false = no dot (the hardware writes 255 to the hold registers). */
+  readonly peakHold: boolean;
   smoothDb: [number, number];
   heldPeak: [number, number];
   holdTimer: [number, number];
@@ -61,6 +63,18 @@ function targetDbFor(st: Pod22RuntimeState, levels: MeterFrameTelemetry, ch: num
   return targetDb;
 }
 
+/**
+ * The release rate of each decay type, in dB/s. Type 2 and Type 1 are the POD-22 firmware rates (DIP switch BS0:
+ * 24 dB in 3.0 s and 24 dB in 1.5 s), not the IEC/DIN PPM rates (the PPM module keeps those).
+ * Why: this face is a POD-22, so it falls as the POD-22 hardware falls.
+ */
+export const DECAY_DB_PER_S: Readonly<Record<string, number>> = {
+  type2: 24.0 / 3.0,
+  type1: 24.0 / 1.5,
+  vu: 20.0 / 0.300,
+  instant: 45.0,
+};
+
 /** The ballistic decay filter: a fast attack (10 ms) and a linear release that the decay type sets. Why: the bar moves as a real POD-22. */
 function applyBallistics(st: Pod22RuntimeState, ch: number, targetDb: number, dt: number): number {
   let curDb = st.smoothDb[ch] ?? -100;
@@ -68,10 +82,8 @@ function applyBallistics(st: Pod22RuntimeState, ch: number, targetDb: number, dt
     const alphaAtt = 1 - Math.exp(-dt / 0.010);
     curDb += alphaAtt * (targetDb - curDb);
   } else {
-    let decayRate = 24.0 / 2.8; // The default: Type II (24 dB in 2.8 s).
-    if (st.decayType === 'type1') decayRate = 20.0 / 1.5;
-    else if (st.decayType === 'vu') decayRate = 20.0 / 0.300;
-    else if (st.decayType === 'instant') decayRate = 45.0;
+    // An unknown type falls as Type 2 (the default).
+    const decayRate = DECAY_DB_PER_S[st.decayType] ?? (24.0 / 3.0);
     curDb = Math.max(targetDb, curDb - decayRate * dt);
   }
   st.smoothDb[ch] = curDb;
@@ -121,7 +133,14 @@ export function computeLit(
         }
       }
 
-      const updatedHeld = updatePeakHold(st, ch, levels.ppmDb[ch] ?? -90);
+      // BS1 off: no hold dot, and the hold starts again from nothing when BS1 comes on.
+      let updatedHeld = -1;
+      if (st.peakHold) {
+        updatedHeld = updatePeakHold(st, ch, levels.ppmDb[ch] ?? -90);
+      } else {
+        st.heldPeak[ch] = -1;
+        st.holdTimer[ch] = 0;
+      }
       if (updatedHeld >= 0 && updatedHeld <= maxIdx && rowLit) {
         const holdP = st.minP + updatedHeld;
         rowLit[holdP] = true;

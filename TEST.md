@@ -16,6 +16,7 @@ The command uses [test/module-test.json](test/module-test.json). It checks these
 
 | Check | What it checks |
 |---|---|
+| [test/check-pod22-ballistics.mjs](test/check-pod22-ballistics.mjs) | `computeLit` with DIP switch BS1 off lights no hold dot above the bar; with BS1 on the dot stays. A fall of 24 dB takes 3.0 s with Type 2 and 1.5 s with Type 1 (BS0) |
 | Links | Each link in the Markdown and HTML of this repo goes to a file that git tracks, and each `#anchor` to a heading |
 | The XTM, headless, on ANALYZERS → LOUDNESS | `#pod22Stage .pod-section-silence`, `.pod-section-vu`, `.pod-section-peak`, `.pod-section-distortion`. No part goes out of its module. No script error |
 | The XTM, headless, on INPUTS → RECEIVERS | `.p22m-pair`. No part goes out of its module. No script error |
@@ -32,7 +33,8 @@ Start the Audio Tap (`http://localhost:8467`) and open the XTM.
 
 1. Play programme. Make sure that the two channels come on from INFINITE SILENCE through the VU RANGE and the PEAK
    RANGE, and that overs light the DISTORTION RANGE (PK).
-2. Play a short burst. Make sure that the peak hold stays and then decays.
+2. Play a short burst. Make sure that the peak hold stays and then decays. Untick PEAK HOLD (settings): make sure that
+   no dot stays. Reload the page: make sure that PEAK HOLD keeps the saved setting.
 3. Open INPUTS → RECEIVERS. Make sure that the micro POD-22 bars, in pairs (1 2 · 3 4), follow each channel.
 
 Last test by hand: no record.

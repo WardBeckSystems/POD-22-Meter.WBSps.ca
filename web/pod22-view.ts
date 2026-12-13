@@ -79,6 +79,11 @@ export class Pod22View {
     return thresholdsFor(this.extendedLed22);
   }
 
+  /** DIP switch BS1 as a flag for computeLit. Why: the PEAK HOLD setting and the saved config then turn the hold dot on and off. */
+  get peakHold(): boolean {
+    return this.dip.BS1 === 1;
+  }
+
   /** Sets the decay type ('type1', 'type2', 'vu', 'instant') and DIP switch BS0. Why: the DECAY setting. */
   setDecay(decay: string): void {
     this.decayType = decay;

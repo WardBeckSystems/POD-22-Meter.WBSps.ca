@@ -1,4 +1,5 @@
 {
+  "checks": ["node POD22.WBSps.ca/test/check-pod22-ballistics.mjs"],
   "views": [
     {"view": "loudness", "page": {"#pod22Stage .pod-section-silence": 1, "#pod22Stage .pod-section-vu": 1, "#pod22Stage .pod-section-peak": 1, "#pod22Stage .pod-section-distortion": 1}},
     {"view": "receivers", "selectors": {".p22m-pair": 8}}
