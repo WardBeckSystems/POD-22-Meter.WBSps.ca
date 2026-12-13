@@ -42,14 +42,7 @@ export function buildPod22Shell(v: Pod22ShellSource): string {
 
     let s = `<svg viewBox="0 0 ${v.PW} ${v.PH}" role="img" aria-label="Ward-Beck Systems POD-22 Loudness Bar" style="width:100%;display:block;border-radius:0">
       <defs>
-        <!-- Soft Smoky Diffuse LED Bloom Filter -->
-        <filter id="smokyglow" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="3.2" result="blur"/>
-          <feMerge>
-            <feMergeNode in="blur"/>
-            <feMergeNode in="SourceGraphic"/>
-          </feMerge>
-        </filter>
+        <!-- The LED bloom is a picture made one time for each colour (dom.ts glowUrl), not a filter. -->
 
         <!-- Recessed Chamber Overhang Shadows -->
         <linearGradient id="p22_top_shadow" x1="0" y1="0" x2="0" y2="1">
