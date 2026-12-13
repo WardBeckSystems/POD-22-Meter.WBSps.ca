@@ -41,7 +41,7 @@ export class Pod22View {
   readonly THRESHOLDS_EXT: readonly number[] = THRESHOLDS_EXT;
 
   extendedLed22: boolean = true;
-  scaleMode: 'log' | 'vu' | 'peak' = 'log';
+  scaleMode: 'log' | 'vu' | 'peak' | 'tp' = 'log';
   decayType: string = 'type2';
   smoothDb: [number, number] = [-100, -100];
   lastTime: number = performance.now();

@@ -17,7 +17,7 @@ export interface Pod22RuntimeState {
   readonly maxP: number;
   readonly SCALE: readonly string[];
   readonly extendedLed22: boolean;
-  scaleMode: 'log' | 'vu' | 'peak';
+  scaleMode: 'log' | 'vu' | 'peak' | 'tp';
   decayType: string;
   /** DIP switch BS1: true = the peak-hold dot shows; false = no dot (the hardware writes 255 to the hold registers). */
   readonly peakHold: boolean;
@@ -42,7 +42,10 @@ export function frameDt(now: number, lastTime: number): number {
   return Math.max(0.001, Math.min(0.1, (now - lastTime) / 1000));
 }
 
-/** Gives the target level of a channel for the scale mode: LUFS + 24 ('log'), dBFS + 18 ('vu') or the PPM dB ('peak'). */
+/**
+ * Gives the target level of a channel for the scale mode: LUFS + 24 ('log'), dBFS + 18 ('vu'), the PPM dB ('peak') or
+ * dBTP + 18 ('tp': the true peak, 4x oversampled, BS.1770-4 Annex 2; issue #116).
+ */
 function targetDbFor(st: Pod22RuntimeState, levels: MeterFrameTelemetry, ch: number): number {
   let targetDb = -90;
   if (st.scaleMode === 'log') {
@@ -59,6 +62,10 @@ function targetDbFor(st: Pod22RuntimeState, levels: MeterFrameTelemetry, ch: num
     targetDb = Number.isFinite(dbfs) ? dbfs + 18 : -90;
   } else if (st.scaleMode === 'peak') {
     targetDb = levels.ppmDb[ch] ?? -90;
+  } else if (st.scaleMode === 'tp') {
+    // True peak on the same alignment as 'vu' (0 dBTP = +18 on the scale): inter-sample overs show (issue #116).
+    const tp = levels.tp ? (levels.tp[ch] ?? -90) : (levels.dbfs ? (levels.dbfs[ch] ?? -90) : -90);
+    targetDb = Number.isFinite(tp) ? tp + 18 : -90;
   }
   return targetDb;
 }
@@ -136,7 +143,9 @@ export function computeLit(
       // BS1 off: no hold dot, and the hold starts again from nothing when BS1 comes on.
       let updatedHeld = -1;
       if (st.peakHold) {
-        updatedHeld = updatePeakHold(st, ch, levels.ppmDb[ch] ?? -90);
+        // In true peak mode the dot holds the true peak, else the PPM peak.
+        const tpHold = st.scaleMode === 'tp' && levels.tp ? (levels.tp[ch] ?? -108) + 18 : null;
+        updatedHeld = updatePeakHold(st, ch, tpHold ?? levels.ppmDb[ch] ?? -90);
       } else {
         st.heldPeak[ch] = -1;
         st.holdTimer[ch] = 0;
@@ -148,7 +157,8 @@ export function computeLit(
 
       // The peak clip lamp (PK: the overload and distortion limit).
       const clipThreshold = st.extendedLed22 ? 22 : 14;
-      const isPeak = levels.peak[ch];
+      // In true peak mode an inter-sample over (> 0 dBTP) lights it too (issue #116).
+      const isPeak = levels.peak[ch] || (st.scaleMode === 'tp' && (levels.tp?.[ch] ?? -90) > 0);
       if (rowLit && (isPeak || (levels.ppmDb[ch] ?? -90) >= clipThreshold)) {
         rowLit[st.maxP] = true;
       }
