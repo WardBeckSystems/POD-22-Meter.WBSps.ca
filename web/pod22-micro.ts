@@ -1,53 +1,79 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * Micro stereo POD-22: the POD-22 stood on end, drawn small like the AMS-81's bar meters
- * (AMS8-1A front panel: two bars per pair, the scale beside them, CH numbers at the foot).
- * Only the shell is new; scale, colours, ballistics, peak hold and the DOM updater are the POD-22's.
+ * The micro stereo POD-22: the POD-22 vertical and small, as the AMS-81's bar meters (AMS8-1A front panel: two bars
+ * for each pair, the scale next to them, the CH numbers at the bottom). Only the shell is new. The scale, the colours,
+ * the ballistics, the peak hold and the DOM updater are the POD-22's.
  *
- * Rack8 lays four of them side by side (stereo spacing) for an 8-channel flow; or, when its host holds
- * `[data-meter-ch]` slots (the AMS-81's channel strips), one bar per channel right beside each fader.
+ * Pod22Rack8 puts four of them side by side (stereo spacing) for an 8-channel flow. When its host has
+ * `[data-meter-ch]` slots (the AMS-81's channel strips), it puts one bar for each channel next to each fader.
+ * Why: the transmitters, the receivers, the AMS-81 and many module faces show their channels on the same bars.
+ * Used by: the XTM's src/app.ts, src/views/data-stream-view.ts, src/styleguide/controls.ts, surround-pods.ts and,
+ * through the shell src/meters/pod22.ts, the module faces.
  */
 
 import { Pod22View } from './pod22-view';
-import type { MeterFrameTelemetry } from '../../src/types/telemetry';
 import type { XtmModel } from '../../src/models/xtm-model';
+import { pairFrame, type ChannelLevels } from './pair-frame';
 
-/** Geometry (SVG units = px at 1:1): segment pitch, bar width, the scale column. */
+// pairFrame and ChannelLevels moved to pair-frame.ts. This file re-exports them, so the imports stay the same.
+export { pairFrame, type ChannelLevels } from './pair-frame';
+
+/** The geometry (SVG units = px at 1:1): the segment pitch. */
 const PITCH = 5;
+/** The segment height. */
 const SEG_H = 4;
-/** Wide bars, the scale small beside each pair (user, 2026-12-04: "should be wider … more like this with some
- *  numbers small ones": an 8-channel LED meter, two bars a pair, small numbers between the pairs). */
+/**
+ * The bar width. Why: wide bars with a small scale next to each pair (user, 2026-12-04: "should be wider … more like
+ * this with some numbers small ones": an 8-channel LED meter, two bars for each pair, small numbers between the pairs).
+ */
 const BAR_W = 13;
+/** The gap between the two bars of a pair. */
 const BAR_GAP = 4;
+/** The width of the scale column. */
 const SCALE_W = 14;
+/** The margin at the top. */
 const TOP = 3;
-/** Scale marks shown beside the bars: every other step, small. */
+/** The scale marks next to the bars: each second step, small. */
 const MARKS = new Set(['PK', '+14', '+12', '+10', '+8', '+6', '+4', '+2', '0', '-2', '-4', '-6', '-8', '-10', '-12', '-14', '-16', '-20', '-24', '-28', '-36']);
+/** The font size of the scale marks. */
 const MARK_FONT = 4.2;
-/** Wide bars (the 5.1 strip) stand in a short space: bigger type, fewer numbers, room between them, the numbers on both
- *  sides of the pair (user, 2026-12-05: "the number can be on both sides of the meter and less digits … the 32ME and
- *  AMS81 is smaller number of elements"): 16 segments, not the POD-22's 41 (the others are not drawn, so never lit). */
+/**
+ * The scale marks of the wide bars (the 5.1 strip). Why: wide bars are in a short space: bigger type, fewer numbers,
+ * space between them, the numbers on the two sides of the pair (user, 2026-12-05: "the number can be on both sides of
+ * the meter and less digits … the 32ME and AMS81 is smaller number of elements").
+ */
 const WIDE_MARKS = new Set(['PK', '+6', '0', '-6', '-12', '-36']);
+/** The 16 segments of the wide bars, not the POD-22's 41. The others are not drawn, so they never come on. */
 const WIDE_SEGS = new Set(['PK', '+12', '+8', '+6', '+4', '+2', '0', '-2', '-4', '-6', '-8', '-10', '-12', '-20', '-28', '-36']);
+/** The font size, scale width, pitch and segment height of the wide bars. */
 const WIDE_FONT = 9, WIDE_SCALE_W = 20, WIDE_PITCH = 8, WIDE_SEG_H = 6;
 
+/** A micro POD-22: a stereo pair or one bar, with the POD-22's runtime and a small shell. Why: one meter for each channel strip. */
 export class Pod22Micro extends Pod22View {
-  /** labels: a stereo pair (two bars, the scale beside them), or one channel: a lone bar, no scale and
-   *  no legend (the strip it stands in says which channel; the segment colours say how loud). */
-  /** `barW`: the bars' width (the 5.1 strip's are wider, user 2026-12-04: "each needs to be wider"). */
+  /**
+   * labels: a stereo pair (two bars, the scale next to them), or one channel: one bar, no scale and no legend (the strip
+   * shows the channel; the segment colours show the level). `barW`: the width of the bars (the 5.1 strip's are wider,
+   * user 2026-12-04: "each needs to be wider"). Why: the standard range and the VU scale mode suit a small bar.
+   */
   constructor(container: HTMLElement | null, readonly labels: [string, string] | [string], private barW = BAR_W) {
     super(container);
     this.extendedLed22 = false;
     this.scaleMode = 'vu';
   }
 
+  /** True for one bar. */
   private get mono(): boolean { return this.labels.length === 1; }
+  /** True for the wide bars of the 5.1 strip. */
   private get wide(): boolean { return this.barW > BAR_W; }
+  /** The width of the SVG. */
   get W(): number { return this.mono ? this.barW : 2 * this.barW + BAR_GAP + (this.wide ? 2 * WIDE_SCALE_W : SCALE_W); }
+  /** The height of the SVG. */
   get H(): number { return TOP + this.segs.length * this.pitch + (this.mono ? TOP : this.wide ? 16 : 12); }
+  /** The segment pitch for this bar width. */
   private get pitch(): number { return this.wide ? WIDE_PITCH : PITCH; }
+  /** The segment height for this bar width. */
   private get segH(): number { return this.wide ? WIDE_SEG_H : SEG_H; }
-  /** the segments drawn, top (PK) first: all of them, or the wide strip's sixteen */
+  /** The segments that are drawn, the top (PK) first: all of them, or the sixteen of the wide strip. Kept after the first call. */
   private _segs: number[] | null = null;
   private get segs(): number[] {
     if (this._segs) return this._segs;
@@ -56,13 +82,13 @@ export class Pod22Micro extends Pod22View {
     return (this._segs = all);
   }
 
-  /** Centre y of segment p: 0 VU high on the bar, PK at the top. */
+  /** Gives the centre y of segment p: 0 VU high on the bar, PK at the top. */
   private segY(p: number): number { return TOP + this.segs.indexOf(p) * this.pitch + this.segH / 2; }
 
-  // one tooltip for the meter, not a <title> on each of its segments (XTM#65: 5 000 of them on the transmitters' page)
+  /** Gives the SVG of the micro shell. Why: one tooltip for the meter, not a <title> on each segment (XTM#65: 5 000 of them on the transmitters' page). */
   override buildShell(): string {
     const h = this.H, BAR_W = this.barW, SEG_H = this.segH;
-    const x0 = this.wide ? WIDE_SCALE_W : 0; // the wide strip's left scale
+    const x0 = this.wide ? WIDE_SCALE_W : 0; // The left scale of the wide strip.
     let s = `<svg class="p22m" viewBox="0 0 ${this.W} ${h}" width="${this.W}" height="${h}" role="img" aria-label="POD-22 ${this.labels.join(' / ')}" style="display:block"><title>POD-22 ${this.labels.join(' / ')}</title>
       <rect class="p22-bg" width="${this.W}" height="${h}" fill="#08090b"/>`;
     for (let row = 0; row < this.labels.length; row++) {
@@ -76,7 +102,7 @@ export class Pod22Micro extends Pod22View {
     }
     if (this.mono) return s + '</svg>';
     const marks = this.wide ? WIDE_MARKS : MARKS;
-    // the scale right of the pair, and in the wide strip left of it too
+    // The scale at the right of the pair, and in the wide strip also at the left.
     const xs = this.wide ? [WIDE_SCALE_W / 2, x0 + 2 * BAR_W + BAR_GAP + WIDE_SCALE_W / 2] : [2 * BAR_W + BAR_GAP + SCALE_W / 2];
     this.SCALE.forEach((lb, i) => {
       const p = this.minP + i;
@@ -87,32 +113,25 @@ export class Pod22Micro extends Pod22View {
   }
 }
 
-/** Per-channel levels in dBFS (peak and RMS), as the TAP's rings report them. */
-export interface ChannelLevels { peak: number[]; rms: number[] }
-
+/** A model that is always on. Why: the micro bars have no POWER switch. */
 const POWERED = { power: true } as unknown as XtmModel;
 
-/** One stereo pair's frame: RMS drives the bar (0 VU = -18 dBFS), peak the hold dot and PK. */
-export function pairFrame(lv: ChannelLevels | null, a: number, b: number): MeterFrameTelemetry {
-  const r = (c: number) => (lv && Number.isFinite(lv.rms[c]) ? lv.rms[c]! : -120);
-  const p = (c: number) => (lv && Number.isFinite(lv.peak[c]) ? lv.peak[c]! : -120);
-  return {
-    vu: [0, 0], ppm: [0, 0], vuDb: [r(a) + 18, r(b) + 18], ppmDb: [p(a) + 18, p(b) + 18],
-    dbfs: [r(a), r(b), -120, -120], lufs: { m: -70, s: -70, i: -70, lra: 0 }, rmsDb: [r(a), r(b)],
-    phaseCorrelation: 0, phaseLed: 0, peak: [p(a) >= -0.1, p(b) >= -0.1], hasAudio: !!lv,
-  };
-}
-
-/** Four micro POD-22s side by side for CH1-CH8 (stereo spacing between pairs), or one bar in each
- *  `[data-meter-ch]` slot of the host (the AMS-81: a meter beside every fader). With `pairs` the slots are taken two
- *  at a time as the 5.1 strip draws them: wide bars, PK +6 0 -6 -12 -36 on both sides of each pair (user, 2026-12-06,
- *  of the ABS-1s: "the meters … should be more like the lower number on the other"). */
+/**
+ * Four micro POD-22s side by side for CH1 … CH8 (stereo spacing between the pairs), or one bar in each
+ * `[data-meter-ch]` slot of the host (the AMS-81: a meter next to each fader). With `pairs`, it uses the slots two at a
+ * time, as the 5.1 strip draws them: wide bars, PK +6 0 −6 −12 −36 on the two sides of each pair (user, 2026-12-06, of
+ * the ABS-1s: "the meters … should be more like the lower number on the other").
+ * Why: one call gives an N-channel meter to each transmitter, receiver and module face.
+ */
 export class Pod22Rack8 {
+  /** The micro POD-22s. */
   private pods: Pod22Micro[] = [];
+  /** Without `pairs`, in slots: the channel of each one-bar pod. */
   private chans: number[] = [];
-  /** with `pairs`: each pod's two channels */
+  /** With `pairs`: the two channels of each pod. */
   private duo: [number, number][] = [];
 
+  /** Builds the pods in the host: wide pairs in the slots, one bar in each slot, or four pairs. Why: the three layouts. */
   constructor(host: HTMLElement, channels = 8, pairs = false) {
     const slots = [...host.querySelectorAll<HTMLElement>('[data-meter-ch]')];
     if (slots.length && pairs) {
@@ -148,6 +167,7 @@ export class Pod22Rack8 {
     }
   }
 
+  /** Draws one frame of each pod from the channel levels (null: no signal). Why: the caller's frame loop. */
   render(lv: ChannelLevels | null): void {
     if (this.duo.length) { this.pods.forEach((pod, k) => pod.render(POWERED, pairFrame(lv, this.duo[k]![0], this.duo[k]![1]))); return; }
     if (this.chans.length) { this.pods.forEach((pod, k) => pod.render(POWERED, pairFrame(lv, this.chans[k]!, this.chans[k]!))); return; }

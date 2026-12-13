@@ -1,28 +1,32 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * POD-22 direct DOM layer: element cache binding and changed-segment-only
- * attribute mutation (zero teardown per frame).
+ * The direct DOM layer of the POD-22: it finds the segment elements one time, and changes the attributes of only the
+ * segments that change (no teardown in a frame).
+ *
+ * Why: many POD-22s are on the page at 60 FPS. Used by: pod22-view.ts.
  */
 
 import type { LitMap } from './ballistics';
 import { LED_OFF_FILL } from './colors';
 
+/** A value for each segment position of each row. */
 export type SegCache<T> = [Record<number, T>, Record<number, T>];
 
+/** The segment elements, their glow cores and their last lit state. Why: the view is the cache. */
 export interface Pod22DomCache {
   ledEls: SegCache<SVGElement | null>;
   glowEls: SegCache<SVGElement | null>;
   lastLit: SegCache<boolean | null>;
 }
 
-/* ---------------- Fast Direct DOM Binding ---------------- */
+/** Finds the LED and core elements of each segment in the container, and clears the last lit state. Why: applyLit changes them directly. */
 export function bindPod22Dom(container: HTMLElement, cache: Pod22DomCache, minP: number, maxP: number): void {
   cache.ledEls = [{}, {}];
   cache.glowEls = [{}, {}];
   cache.lastLit = [{}, {}];
-  // one walk of this meter's own segments, not a querySelector('#id') each: every POD-22 on the page carries the same
-  // ids, so each '#id' lookup walked the whole document (XTM#70, a trace 2026-12-11: 23.7 s in querySelector, a 10 s
-  // task binding the transmitters' micro POD-22s)
+  // One walk of the segments of this meter, not a querySelector('#id') for each: each POD-22 on the page has the same
+  // ids, so each '#id' search went through the whole document (XTM#70, a trace 2026-12-11: 23.7 s in querySelector, a
+  // 10 s task that bound the transmitters' micro POD-22s).
   const byId = new Map<string, SVGElement>();
   container.querySelectorAll<SVGElement>('[id^="pod_led_"], [id^="pod_core_"]').forEach((el) => { if (!byId.has(el.id)) byId.set(el.id, el); });
   for (let row = 0; row < 2; row++) {
@@ -39,7 +43,7 @@ export function bindPod22Dom(container: HTMLElement, cache: Pod22DomCache, minP:
   }
 }
 
-/** Direct DOM property mutation only on changed segments (Zero teardown). */
+/** Changes the attributes of only the segments whose lit state changed (no teardown). Why: the cost of a frame stays low. */
 export function applyLit(
   cache: Pod22DomCache,
   lit: LitMap,

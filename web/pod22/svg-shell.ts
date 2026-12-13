@@ -1,12 +1,15 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * POD-22 static SVG shell: bezel slots, LED bodies, diffuser cores, centre
- * scale numerals and range legends. Built once per range change.
+ * The static SVG shell of the POD-22: the bezel slots, the LED bodies, the diffuser cores, the scale numerals in the
+ * centre and the range legends.
+ *
+ * Why: the view builds it one time for each range or theme change, and then changes only the lamps. Used by:
+ * pod22-view.ts.
  */
 
 import { EXT_RANGE_HEADERS, STD_RANGE_HEADERS } from './range-headers';
 
-/** The view state the shell builder reads. */
+/** The view state that the shell builder reads. */
 export interface Pod22ShellSource {
   readonly PW: number;
   readonly PH: number;
@@ -18,7 +21,7 @@ export interface Pod22ShellSource {
   scaleNumColor(p: number, lb?: string): string;
 }
 
-/* ---------------- Build Static Base SVG Shell Once ---------------- */
+/** Gives the SVG of the POD-22 shell. */
 export function buildPod22Shell(v: Pod22ShellSource): string {
     const L = (x: number, y: number, w: number, h: number, row: number, p: number, title?: string): string => {
       const x0 = (x - w / 2).toFixed(1);

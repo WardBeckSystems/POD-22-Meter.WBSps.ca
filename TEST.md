@@ -1,33 +1,44 @@
 # Test: POD-22
 
-The POD-22 LED meter under the dials and its micro form (the AMS-81, transmitters' and receivers' bars, the 5.1 pods).
+The POD-22 LED meter under the dials, and its micro form (the AMS-81, the transmitters' and receivers' bars, the 5.1
+pods).
 
-## Automated
+## Automated test
 
-From the XTM ([XTM.WBSps.ca](https://github.com/WardBeckSystems/XTM.WBSps.ca), where this repo is a submodule):
+Run this command in the XTM ([XTM.WBSps.ca](https://github.com/WardBeckSystems/XTM.WBSps.ca), where this repo is a
+submodule):
 
 ```sh
 node tools/module-test.mjs POD22.WBSps.ca
 ```
 
-It runs what [test/module-test.json](test/module-test.json) lists:
+The command uses [test/module-test.json](test/module-test.json). It checks these items:
 
-- links: every link in this repo's Markdown and HTML resolves, files tracked by git, `#anchors` on their headings
-- browser: the XTM built and opened headless, ANALYZERS → LOUDNESS pressed: `#pod22Stage .pod-section-silence`, `#pod22Stage .pod-section-vu`, `#pod22Stage .pod-section-peak`, `#pod22Stage .pod-section-distortion`; no part spilling out of a module, no script error
-- browser: the XTM built and opened headless, INPUTS → RECEIVERS pressed: `.p22m-pair`; no part spilling out of a module, no script error
-- api (when the Tap answers on :8467, GET only): `/api/mxl/rings` answers 200 JSON with the listed keys
+| Check | What it checks |
+|---|---|
+| Links | Each link in the Markdown and HTML of this repo goes to a file that git tracks, and each `#anchor` to a heading |
+| The XTM, headless, on ANALYZERS → LOUDNESS | `#pod22Stage .pod-section-silence`, `.pod-section-vu`, `.pod-section-peak`, `.pod-section-distortion`. No part goes out of its module. No script error |
+| The XTM, headless, on INPUTS → RECEIVERS | `.p22m-pair`. No part goes out of its module. No script error |
+| The Tap API (only when the Tap answers on :8467; GET only) | `/api/mxl/rings` gives 200 JSON with the listed keys |
 
-Exit 0: every part passed or was skipped. A failure says why under the summary table; the screenshot is in the scratch folder.
+Exit 0: each part passed or was skipped. A failure shows the reason below the summary table. The screenshot is in the
+scratch folder.
 
-## By hand
+`npx tsc --noEmit -p .` in the XTM checks the types.
+
+## Test by hand
 
 Start the Audio Tap (`http://localhost:8467`) and open the XTM.
 
-1. Play programme: both channels light from INFINITE SILENCE through the VU RANGE and PEAK RANGE; overs light the DISTORTION RANGE (PK).
-2. Play a short burst: the peak hold stays, then decays.
-3. Open INPUTS → RECEIVERS: the micro POD-22 bars, in pairs (1 2 · 3 4), follow each channel.
+1. Play programme. Make sure that the two channels come on from INFINITE SILENCE through the VU RANGE and the PEAK
+   RANGE, and that overs light the DISTORTION RANGE (PK).
+2. Play a short burst. Make sure that the peak hold stays and then decays.
+3. Open INPUTS → RECEIVERS. Make sure that the micro POD-22 bars, in pairs (1 2 · 3 4), follow each channel.
+
+Last test by hand: no record.
 
 ## Links
 
-[.github/workflows/links.yml](.github/workflows/links.yml) checks every Markdown link on each push, pull request and weekly
-(two at a time; a 429 counts as fine). Outside links from here: add `--external` to the command above.
+[.github/workflows/links.yml](.github/workflows/links.yml) checks each Markdown link on each push, on each pull request
+and each week (two at a time; a 429 counts as a pass). To check the links to other sites, add `--external` to the
+command above.

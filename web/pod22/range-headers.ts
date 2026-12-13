@@ -1,10 +1,11 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * POD-22 range legends drawn below the LED rows (nothing on top).
- * Kept verbatim so the generated SVG markup is unchanged.
+ * The POD-22 range legends below the LED rows (nothing on top).
+ *
+ * Why: the SVG text is kept exactly, so the markup does not change. Used by: svg-shell.ts.
  */
 
-/** Extended range: INFINITE SILENCE / VU RANGE / PEAK RANGE / DISTORTION RANGE. */
+/** The legends of the extended range: INFINITE SILENCE / VU RANGE / PEAK RANGE / DISTORTION RANGE. */
 export const EXT_RANGE_HEADERS = `
         <!-- Section 0: INFINITE SILENCE (Below -45 dBFS, added on left) -->
         <g class="pod-section-silence">
@@ -35,7 +36,7 @@ export const EXT_RANGE_HEADERS = `
         </g>
         `;
 
-/** Standard range: VU RANGE / PEAK RANGE. */
+/** The legends of the standard range: VU RANGE / PEAK RANGE. */
 export const STD_RANGE_HEADERS = `
         <!-- Standard 2-Section VU & Peak Range -->
         <g class="pod-section-vu">

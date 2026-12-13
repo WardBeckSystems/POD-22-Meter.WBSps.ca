@@ -1,11 +1,10 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * WBS POD-22 Stereo Loudness Meter - Pure Borderless View & SVG Renderer
- * High-performance 60+ FPS direct DOM update engine with smoked acrylic diffuser lens.
- * Zero DOM teardown per frame.
+ * The WBS POD-22 stereo loudness meter: the view and its SVG. It builds the SVG one time and then sets only the lamps
+ * that change in each frame (60 FPS or more, no DOM teardown), behind a smoked acrylic diffuser lens.
  *
- * Thin facade over the modules in ./pod22/ (scale, positions, colours,
- * SVG shell, ballistics, DOM); the public API is unchanged.
+ * Why: a thin facade over the parts in ./pod22/ (scale, positions, colours, SVG shell, ballistics, DOM), so that the
+ * public API stays the same. Used by: the XTM's src/app.ts, app-context.ts, the config files, and pod22-micro.ts.
  */
 
 import type { MeterFrameTelemetry } from '../../src/types/telemetry';
@@ -21,9 +20,11 @@ import { buildPod22Shell } from './pod22/svg-shell';
 import { computeLit, frameDt } from './pod22/ballistics';
 import { bindPod22Dom, applyLit } from './pod22/dom';
 
+// Re-exported for old importers.
 export { WBS_LOGO_PATH } from '../../src/views/xtm/lib/wbs-logo';
 export type { Pod22DipSwitch } from './pod22/scale';
 
+/** The POD-22: its settings, its runtime state and its DOM cache. Why: the XTM makes one under the dials. */
 export class Pod22View {
   container: HTMLElement | null;
   isBuilt: boolean = false;
@@ -45,39 +46,46 @@ export class Pod22View {
   smoothDb: [number, number] = [-100, -100];
   lastTime: number = performance.now();
 
-  // DOM Element Cache
+  // The DOM element cache (dom.ts fills it).
   ledEls: [Record<number, SVGElement | null>, Record<number, SVGElement | null>] = [{}, {}];
   glowEls: [Record<number, SVGElement | null>, Record<number, SVGElement | null>] = [{}, {}];
   lastLit: [Record<number, boolean | null>, Record<number, boolean | null>] = [{}, {}];
 
-  /** the colour set the shell and lit segments were drawn in (colors.ts): a theme change rebuilds them */
+  /** The colour set of the shell and the lit segments (colors.ts). Why: a theme change builds them again. */
   builtTheme = '';
 
+  /** Keeps the container. Why: render builds the shell in it. */
   constructor(containerEl: HTMLElement | null) {
     this.container = containerEl;
   }
 
+  /** The first segment position of the active range. */
   get minP(): number {
     return minPos(this.extendedLed22);
   }
 
+  /** The last segment position of the active range (PK). */
   get maxP(): number {
     return maxPos(this.extendedLed22);
   }
 
+  /** The segment labels of the active range. */
   get SCALE(): readonly string[] {
     return scaleFor(this.extendedLed22);
   }
 
+  /** The dB thresholds of the active range. */
   get DB_THRESHOLDS(): readonly number[] {
     return thresholdsFor(this.extendedLed22);
   }
 
+  /** Sets the decay type ('type1', 'type2', 'vu', 'instant') and DIP switch BS0. Why: the DECAY setting. */
   setDecay(decay: string): void {
     this.decayType = decay;
     this.dip.BS0 = (decay === 'type1' ? 1 : 0);
   }
 
+  /** Sets the extended range (57 segments) or the standard range (41), and builds the shell again. Why: the RANGE setting. */
   setExtendedRange(enabled: boolean): void {
     if (this.extendedLed22 !== enabled) {
       this.extendedLed22 = enabled;
@@ -92,34 +100,38 @@ export class Pod22View {
     }
   }
 
+  /** Gives the centre x of segment p. Why: svg-shell.ts reads it from the view. */
   segX(p: number): number {
     return segX(p);
   }
 
+  /** Gives the lit colour of segment p. */
   segColor(p: number): string {
     return segColor(p, this.maxP);
   }
 
+  /** Gives the colour of the scale numeral at p (the label is not used). */
   scaleNumColor(p: number, _lb?: string): string {
     return scaleNumColor(p, this.maxP);
   }
 
+  /** Gives the highest segment index that the level reaches, or −1. */
   dbToSegmentIndex(db: number): number {
     return dbToSegmentIndex(db, this.extendedLed22, this.DB_THRESHOLDS);
   }
 
-  /* ---------------- Build Static Base SVG Shell Once ---------------- */
+  /** Gives the SVG of the shell. Why: Pod22Micro overrides it with its small shell. */
   buildShell(): string {
     return buildPod22Shell(this);
   }
 
-  /* ---------------- Fast Direct DOM Binding ---------------- */
+  /** Finds the segment elements of the shell. Why: render changes them directly. */
   initDom(): void {
     if (!this.container) return;
     bindPod22Dom(this.container, this, this.minP, this.maxP);
   }
 
-  /* ---------------- 60 FPS Direct Fast Update ---------------- */
+  /** Draws one frame: builds the shell when needed (also after a theme change), then sets the lamps that change. Why: the XTM's frame loop. */
   render(model: XtmModel, levels: MeterFrameTelemetry): void {
     if (!this.container) return;
 

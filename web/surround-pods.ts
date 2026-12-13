@@ -1,18 +1,24 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * The 5.1 strip (user, 2026-12-03: "extra 5.1 strip"), in the POD-22 right of its PK LEDs (2026-12-04: "skootch the
- * 5.1 thing … to the right of the pod 22"), as the AMS-81's meters ("think AMS81"): three micro POD-22s, L / R,
- * C / LFE, Ls / Rs. Reused, not redrawn (src/views/pod22-micro.ts).
+ * The 5.1 strip: three micro POD-22s, L / R, C / LFE, Ls / Rs, in the POD-22 at the right of its PK LEDs, as the
+ * AMS-81's meters.
+ *
+ * Why: the user asked for it (user, 2026-12-03: "extra 5.1 strip"; 2026-12-04: "skootch the 5.1 thing … to the right
+ * of the pod 22", "think AMS81"). It uses the micro POD-22 (pod22-micro.ts) and draws nothing new.
+ * Used by: the XTM's src/views/xtm-view.ts.
  */
 import { Pod22Micro, pairFrame, type ChannelLevels } from './pod22-micro';
 import type { XtmModel } from '../../src/models/xtm-model';
 
+/** The labels of the three pairs. */
 const PAIRS: [string, string][] = [['L', 'R'], ['C', 'LFE'], ['Ls', 'Rs']];
 
+/** The 5.1 strip in the POD-22's wrapper. Why: the XTM view makes one. */
 export class Surround51 {
   private host: HTMLElement;
   private pods: Pod22Micro[];
 
+  /** Builds the three wide pairs in the wrapper. */
   constructor(private wrap: HTMLElement) {
     this.host = document.createElement('div');
     this.host.className = 'p22-51';
@@ -26,17 +32,19 @@ export class Surround51 {
     });
   }
 
+  /** True while the strip is in the document. Why: the view builds it again after a rebuild. */
   get connected(): boolean { return this.host.isConnected; }
 
-  /** Six channels in dBFS (the bars read them as RMS and peak alike). */
+  /** Draws six channels in dBFS (the bars use them as RMS and as peak). on = false: no signal. Why: the view's frame loop. */
   render(model: XtmModel, db: number[], on: boolean): void {
     this.place();
     const lv: ChannelLevels | null = on ? { peak: db, rms: db } : null;
     this.pods.forEach((pod, k) => pod.render(model, pairFrame(lv, 2 * k, 2 * k + 1)));
   }
 
-  /** Just right of the POD-22's last LED, however wide its range is set. */
+  /** The last LED and the viewBox width of the last placement. Why: place moves the strip only after a change. */
   private placedFor = '';
+  /** Puts the strip just at the right of the POD-22's last LED, for each range width. */
   private place(): void {
     const svg = this.wrap.querySelector<SVGSVGElement>('#pod22Stage svg');
     const leds = svg?.querySelectorAll<SVGRectElement>('[id^="pod_led_0_"]');

@@ -1,14 +1,17 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * POD-22 per-frame runtime: level source selection, ballistic decay filter,
- * peak-hold dot and PK clip latch. Produces the lit-segment map for one frame.
+ * The POD-22 runtime for each frame: the selection of the level source, the ballistic decay filter, the peak-hold dot
+ * and the PK clip lamp. It gives the map of the lit segments for one frame.
+ *
+ * Why: the decision of which lamps are on is separate from the DOM. Used by: pod22-view.ts (and Pod22Micro).
  */
 
 import type { MeterFrameTelemetry } from '../../../src/types/telemetry';
 
+/** The lit segments of each row (0 = left, 1 = right), by position p. */
 export type LitMap = [Record<number, boolean>, Record<number, boolean>];
 
-/** Mutable runtime state owned by the view. */
+/** The runtime state that the view owns and that computeLit changes. */
 export interface Pod22RuntimeState {
   readonly minP: number;
   readonly maxP: number;
@@ -22,7 +25,7 @@ export interface Pod22RuntimeState {
   dbToSegmentIndex(db: number): number;
 }
 
-/** All segments dark. */
+/** Gives a map with all segments off. */
 export function emptyLitMap(minP: number, maxP: number): LitMap {
   const lit: LitMap = [{}, {}];
   for (let p = minP; p <= maxP; p++) {
@@ -32,12 +35,12 @@ export function emptyLitMap(minP: number, maxP: number): LitMap {
   return lit;
 }
 
-/** Seconds elapsed since lastTime, clamped to [1 ms, 100 ms]. */
+/** Gives the seconds since lastTime, kept in 1 ms … 100 ms. Why: a long pause must not make a large jump. */
 export function frameDt(now: number, lastTime: number): number {
   return Math.max(0.001, Math.min(0.1, (now - lastTime) / 1000));
 }
 
-/** Target level for a channel according to the scale mode. */
+/** Gives the target level of a channel for the scale mode: LUFS + 24 ('log'), dBFS + 18 ('vu') or the PPM dB ('peak'). */
 function targetDbFor(st: Pod22RuntimeState, levels: MeterFrameTelemetry, ch: number): number {
   let targetDb = -90;
   if (st.scaleMode === 'log') {
@@ -48,8 +51,8 @@ function targetDbFor(st: Pod22RuntimeState, levels: MeterFrameTelemetry, ch: num
       }
     }
   } else if (st.scaleMode === 'vu') {
-    // LED bargraph (POD-22) calibrated broadcast level (-18 dBFS = 0 VU)
-    // unaffected by front-panel analog VU sensitivity knobs
+    // The LED bargraph (POD-22) at the calibrated broadcast level (−18 dBFS = 0 VU).
+    // The analog VU sensitivity knobs on the front panel do not change it.
     const dbfs = levels.dbfs ? (levels.dbfs[ch] ?? -90) : -90;
     targetDb = Number.isFinite(dbfs) ? dbfs + 18 : -90;
   } else if (st.scaleMode === 'peak') {
@@ -58,14 +61,14 @@ function targetDbFor(st: Pod22RuntimeState, levels: MeterFrameTelemetry, ch: num
   return targetDb;
 }
 
-/** Real Ballistics Decay Filter: fast attack, type-dependent linear release. */
+/** The ballistic decay filter: a fast attack (10 ms) and a linear release that the decay type sets. Why: the bar moves as a real POD-22. */
 function applyBallistics(st: Pod22RuntimeState, ch: number, targetDb: number, dt: number): number {
   let curDb = st.smoothDb[ch] ?? -100;
   if (targetDb >= curDb) {
     const alphaAtt = 1 - Math.exp(-dt / 0.010);
     curDb += alphaAtt * (targetDb - curDb);
   } else {
-    let decayRate = 24.0 / 2.8; // default Type II (2.8s)
+    let decayRate = 24.0 / 2.8; // The default: Type II (24 dB in 2.8 s).
     if (st.decayType === 'type1') decayRate = 20.0 / 1.5;
     else if (st.decayType === 'vu') decayRate = 20.0 / 0.300;
     else if (st.decayType === 'instant') decayRate = 45.0;
@@ -75,7 +78,7 @@ function applyBallistics(st: Pod22RuntimeState, ch: number, targetDb: number, dt
   return curDb;
 }
 
-/** Peak Hold Dot: hold for 90 frames, then fall one segment per frame. */
+/** The peak-hold dot: it stays for 90 frames, then falls one segment in each frame. */
 function updatePeakHold(st: Pod22RuntimeState, ch: number, ppmDb: number): number {
   const pkIdx = st.dbToSegmentIndex(ppmDb);
   const currentHeld = st.heldPeak[ch] ?? -1;
@@ -94,7 +97,7 @@ function updatePeakHold(st: Pod22RuntimeState, ch: number, ppmDb: number): numbe
   return st.heldPeak[ch] ?? -1;
 }
 
-/** Compute which segments are lit this frame (and advance runtime state). */
+/** Gives the segments that are lit in this frame, and moves the runtime state forward. When the power is off, it resets the hold. */
 export function computeLit(
   st: Pod22RuntimeState,
   levels: MeterFrameTelemetry,
@@ -124,7 +127,7 @@ export function computeLit(
         rowLit[holdP] = true;
       }
 
-      // Peak Clip (overload / distortion limit indicator)
+      // The peak clip lamp (PK: the overload and distortion limit).
       const clipThreshold = st.extendedLed22 ? 22 : 14;
       const isPeak = levels.peak[ch];
       if (rowLit && (isPeak || (levels.ppmDb[ch] ?? -90) >= clipThreshold)) {
