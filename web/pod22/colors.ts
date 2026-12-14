@@ -15,9 +15,18 @@ export const LED_OFF_FILL = '#111317';
  * the range headers change in css/themes/mxl.css.
  */
 const MXL: Record<string, string> = { '#22c55e': '#3b82f6', '#10b981': '#38bdf8', '#facc15': '#a855f7' };
-/** Gives 'mxl' or '': the colour set that segColor and scaleNumColor give now. Why: the views build again when it changes. */
-export const colorTheme = (): string =>
-  typeof document !== 'undefined' && document.body?.classList.contains('theme-mxl') ? 'mxl' : '';
+/**
+ * Gives 'mxl' or '': the colour set that segColor and scaleNumColor give now. The BAR setting COLOURS (body
+ * data-bar-colors: auto · classic · mxl_blue) picks it; auto follows the theme (user, 2026-12-13: "the MXL blue should
+ * be a vu and PPM and Bar graph setting"). Why: the views build again when it changes.
+ */
+export const colorTheme = (): string => {
+  if (typeof document === 'undefined' || !document.body) return '';
+  const pick = document.body.dataset.barColors;
+  if (pick === 'mxl_blue') return 'mxl';
+  if (pick === 'classic') return '';
+  return document.body.classList.contains('theme-mxl') ? 'mxl' : '';
+};
 /** Gives the colour of the active theme. */
 const themed = (c: string): string => (colorTheme() && MXL[c]) || c;
 
