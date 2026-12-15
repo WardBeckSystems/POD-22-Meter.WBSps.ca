@@ -19,7 +19,7 @@ The command uses [test/module-test.json](test/module-test.json). It checks these
 | [test/check-pod22-ballistics.mjs](test/check-pod22-ballistics.mjs) | `computeLit` with DIP switch BS1 off lights no hold dot above the bar; with BS1 on the dot stays. A fall of 24 dB takes 3.0 s with Type 2 and 1.5 s with Type 1 (BS0) |
 | Links | Each link in the Markdown and HTML of this repo goes to a file that git tracks, and each `#anchor` to a heading |
 | The XTM, headless, on ANALYZERS → LOUDNESS | `#pod22Stage .pod-section-silence`, `.pod-section-vu`, `.pod-section-peak`, `.pod-section-distortion`. No part goes out of its module. No script error |
-| The XTM, headless, on INPUTS → RECEIVERS | `.p22m-pair`. No part goes out of its module. No script error |
+| The XTM, headless, on TONES → ARPEGGIO | The 8 channel bars (`.p22m-pair`, 4 pairs) of its TRACKS module. No part goes out of its module. No script error |
 | The Tap API (only when the Tap answers on :8467; GET only) | `/api/mxl/rings` gives 200 JSON with the listed keys |
 
 Exit 0: each part passed or was skipped. A failure shows the reason below the summary table. The screenshot is in the
