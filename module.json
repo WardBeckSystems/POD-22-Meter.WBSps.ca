@@ -12,7 +12,7 @@
       "meter": "page",
       "io": { "in": "audio", "out": "none" },
       "guide": [
-        "PICK an input on the console.",
+        "PUSH input key 1 to 4.",
         "SET the level so that VU RANGE lights.",
         "WATCH PEAK RANGE light on loud parts.",
         "WATCH DISTORTION RANGE. Light there means too loud."

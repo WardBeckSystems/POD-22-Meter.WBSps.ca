@@ -27,7 +27,7 @@ small form, the **micro POD-22** (the AMS-81's vertical VU, the transmitters' an
 <!-- made:use -->
 Open the XTM at [#loudness](https://xtm.wbsps.ca/#loudness).
 
-1. PICK an input on the console.
+1. PUSH input key 1 to 4.
 2. SET the level so that VU RANGE lights.
 3. WATCH PEAK RANGE light on loud parts.
 4. WATCH DISTORTION RANGE. Light there means too loud.
