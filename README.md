@@ -1,9 +1,9 @@
-# POD22.WBSps.ca
+# POD-22-Meter.WBSps.ca
 
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
-| **POD-22 Stereo Loudness Bar** | LEFT AND RIGHT ON A ROW OF LAMPS | [#loudness](https://xtm.wbsps.ca/#loudness) | [POD22](https://github.com/WardBeckSystems/PRODUCTS.PODS/tree/main/POD22) | [web/pod22](https://github.com/WardBeckSystems/POD22.WBSps.ca/tree/main/web/pod22) |
+| **POD-22 Stereo Loudness Bar** | LEFT AND RIGHT ON A ROW OF LAMPS | [#loudness](https://xtm.wbsps.ca/#loudness) | [POD22](https://github.com/WardBeckSystems/PRODUCTS.PODS/tree/main/POD22) | [web/pod22](https://github.com/WardBeckSystems/POD-22-Meter.WBSps.ca/tree/main/web/pod22) |
 <!-- /made:top -->
 
 The **POD-22** of the Ward-Beck XTM: the long LED meter under the dials, both channels, every segment a lamp from
