@@ -12,7 +12,8 @@
       "meter": "page",
       "io": { "in": "audio", "out": "none" },
       "guide": [
-        "PUSH input key 1 to 4.",
+        "HOLD input key 1 to open the list.",
+        "PICK a source with music.",
         "SET the level so that VU RANGE lights.",
         "WATCH PEAK RANGE light on loud parts.",
         "WATCH DISTORTION RANGE. Light there means too loud."
@@ -31,7 +32,8 @@
       "meter": "page",
       "io": { "in": "audio", "out": "none" },
       "guide": [
-        "PICK an input on the console.",
+        "HOLD input key 1 to open the list.",
+        "PICK a 5.1 flow in the list.",
         "WATCH L and R on the first pair.",
         "WATCH C and LFE on the second pair.",
         "WATCH Ls and Rs on the last pair."
