@@ -5,7 +5,7 @@
       "name": "Stereo Loudness Bar",
       "does": "LEFT AND RIGHT ON A ROW OF LAMPS",
       "view": "loudness",
-      "archive": null,
+      "archive": { "repo": "WardBeckSystems/PRODUCTS.PODS", "path": "POD22" },
       "from": null,
       "core": { "repo": "WardBeckSystems/POD22.WBSps.ca", "path": "web/pod22", "crate": null },
       "engine": null,
