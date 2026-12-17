@@ -1,10 +1,37 @@
 # POD22.WBSps.ca
 
+<!-- made:top -->
+| Module | What it does | Live module | Archive document | Core code |
+|---|---|---|---|---|
+| **POD-22 Stereo Loudness Bar** | LEFT AND RIGHT ON A ROW OF LAMPS | [#loudness](https://xtm.wbsps.ca/#loudness) | [POD22](https://github.com/WardBeckSystems/PRODUCTS.PODS/tree/main/POD22) | [web/pod22](https://github.com/WardBeckSystems/POD22.WBSps.ca/tree/main/web/pod22) |
+<!-- /made:top -->
+
 The **POD-22** of the Ward-Beck XTM: the long LED meter under the dials, both channels, every segment a lamp from
 INFINITE SILENCE through the VU RANGE and PEAK RANGE to the DISTORTION RANGE (PK), its peak hold and decay; and its
 small form, the **micro POD-22** (the AMS-81's vertical VU, the transmitters' and receivers' bars, the 5.1 pods).
 
+## Front
+
+<!-- made:front -->
+<img src="docs/front.png" alt="The front of the POD-22 Stereo Loudness Bar" width="560">
+<!-- /made:front -->
+
+## In its bucket
+
+<!-- made:bucket -->
+<img src="docs/bucket.png" alt="The meters of the XTM, above its buckets" width="100%">
+<!-- /made:bucket -->
+
 ## How to use
+
+<!-- made:use -->
+Open the XTM at [#loudness](https://xtm.wbsps.ca/#loudness).
+
+1. PICK an input on the console.
+2. SET the level so that VU RANGE lights.
+3. WATCH PEAK RANGE light on loud parts.
+4. WATCH DISTORTION RANGE. Light there means too loud.
+<!-- /made:use -->
 
 The steps are in [module.json](module.json). The POD-22 has no module of its own: it is the row
 of lamps below the dials. Read it from left to right:
@@ -18,10 +45,121 @@ of lamps below the dials. Read it from left to right:
 
 Its settings are in SETTINGS → METERS → BAR: the scale, the colours, the peak hold (BS1) and the fall (BS0).
 
+## Ins and outs
+
+<!-- made:io -->
+In: audio; out: nothing.
+
+It runs in the page of the XTM: no engine in the Audio Tap, so no MXL flow of its own.
+<!-- /made:io -->
+
 ## API
 
 The POD-22 has no Tap code of its own. The levels come from the browser's meter engine or from the Tap's
 `/api/mxl/rings` (through the XTM's meter telemetry).
+
+## Hooks and handles
+
+<!-- made:hooks -->
+### Face
+
+<details>
+<summary>34 exports</summary>
+
+| Export | File | What it is |
+|---|---|---|
+| `pairFrame(lv, a, b)` | [web/pair-frame.ts](web/pair-frame.ts) | Gives the frame of one stereo pair (channels a and b): the RMS sets the bar (0 VU = −18 dBFS), the peak sets the hold dot and PK. |
+| `emptyLitMap(minP, maxP)` | [web/pod22/ballistics.ts](web/pod22/ballistics.ts) | Gives a map with all segments off. |
+| `frameDt(now, lastTime)` | [web/pod22/ballistics.ts](web/pod22/ballistics.ts) | Gives the seconds since lastTime, kept in 1 ms … 100 ms. |
+| `const DECAY_DB_PER_S` | [web/pod22/ballistics.ts](web/pod22/ballistics.ts) | The release rate of each decay type, in dB/s. |
+| `computeLit(st, levels, powered, dt)` | [web/pod22/ballistics.ts](web/pod22/ballistics.ts) | Gives the segments that are lit in this frame, and moves the runtime state forward. |
+| `const LED_OFF_FILL` | [web/pod22/colors.ts](web/pod22/colors.ts) | The fill of an unlit segment. |
+| `const colorTheme` | [web/pod22/colors.ts](web/pod22/colors.ts) | Gives 'mxl' or '': the colour set that segColor and scaleNumColor give now. |
+| `segColor(p, maxP)` | [web/pod22/colors.ts](web/pod22/colors.ts) | Gives the lit colour of segment p in the active theme. |
+| `scaleNumColor(p, maxP)` | [web/pod22/colors.ts](web/pod22/colors.ts) | Gives the colour of the scale numeral at p in the active theme. |
+| `bindPod22Dom(container, cache, minP, maxP)` | [web/pod22/dom.ts](web/pod22/dom.ts) | Finds the LED and core elements of each segment in the container, and clears the last lit state. |
+| `applyLit(cache, lit, minP, maxP, colorOf)` | [web/pod22/dom.ts](web/pod22/dom.ts) | Changes the attributes of only the segments whose lit state changed (no teardown). |
+| `const POD22_PW` | [web/pod22/positions.ts](web/pod22/positions.ts) | The width of the SVG canvas. |
+| `const POD22_PH` | [web/pod22/positions.ts](web/pod22/positions.ts) | The height of the SVG canvas. |
+| `const SEG_W` | [web/pod22/positions.ts](web/pod22/positions.ts) | The size of a vertical bargraph slot: 32 wide × 54 high, with a 46 px pitch. |
+| `const SEG_H` | [web/pod22/positions.ts](web/pod22/positions.ts) | The slot height. |
+| `const SEG_PITCH` | [web/pod22/positions.ts](web/pod22/positions.ts) | The segment pitch. |
+| `const ROW_Y` | [web/pod22/positions.ts](web/pod22/positions.ts) | The centre y of each LED row: 0 = left channel, 1 = right channel. |
+| `segX(p)` | [web/pod22/positions.ts](web/pod22/positions.ts) | Gives the centre x of segment position p (p = 25 is 0 VU at the canvas centre). |
+| `const EXT_RANGE_HEADERS` | [web/pod22/range-headers.ts](web/pod22/range-headers.ts) | The legends of the extended range: INFINITE SILENCE / VU RANGE / PEAK RANGE / DISTORTION RANGE. |
+| `const STD_RANGE_HEADERS` | [web/pod22/range-headers.ts](web/pod22/range-headers.ts) | The legends of the standard range: VU RANGE / PEAK RANGE. |
+| `const SCALE_STD` | [web/pod22/scale.ts](web/pod22/scale.ts) | The labels of the standard range (PR … PK). |
+| `const THRESHOLDS_STD` | [web/pod22/scale.ts](web/pod22/scale.ts) | The dB thresholds of the standard range (one for each label before PK). |
+| `const SCALE_EXT` | [web/pod22/scale.ts](web/pod22/scale.ts) | The labels of the extended range (−100 … PK). |
+| `const THRESHOLDS_EXT` | [web/pod22/scale.ts](web/pod22/scale.ts) | The dB thresholds of the extended range. |
+| `minPos(extended)` | [web/pod22/scale.ts](web/pod22/scale.ts) | Gives the first segment position (p) of the range. |
+| `maxPos(extended)` | [web/pod22/scale.ts](web/pod22/scale.ts) | Gives the last segment position (p) of the range (the PK overload LED). |
+| `scaleFor(extended)` | [web/pod22/scale.ts](web/pod22/scale.ts) | Gives the labels of the range. |
+| `thresholdsFor(extended)` | [web/pod22/scale.ts](web/pod22/scale.ts) | Gives the thresholds of the range. |
+| `dbToSegmentIndex(db, extended, thresholds)` | [web/pod22/scale.ts](web/pod22/scale.ts) | Gives the highest segment index whose threshold the level reaches, or −1 (all off). |
+| `buildPod22Shell(v)` | [web/pod22/svg-shell.ts](web/pod22/svg-shell.ts) | Gives the SVG of the POD-22 shell. |
+| `class Pod22Micro` | [web/pod22-micro.ts](web/pod22-micro.ts) | A micro POD-22: a stereo pair or one bar, with the POD-22's runtime and a small shell. |
+| `class Pod22Rack8` | [web/pod22-micro.ts](web/pod22-micro.ts) | Four micro POD-22s side by side for CH1 … CH8 (stereo spacing between the pairs), or one bar in each `[data-meter-ch]` slot of the host (the AMS-81: a meter … |
+| `class Pod22View` | [web/pod22-view.ts](web/pod22-view.ts) | The POD-22: its settings, its runtime state and its DOM cache. |
+| `class Surround51` | [web/surround-pods.ts](web/surround-pods.ts) | The 5.1 strip in the POD-22's wrapper. |
+
+</details>
+
+`data-*` handles (the code looks for them): `data-bar-colors`, `data-h`, `data-meter-ch`, `data-rx`, `data-w`.
+<!-- /made:hooks -->
+
+## Build with it
+
+<!-- made:build -->
+The example [docs/example.ts](docs/example.ts):
+
+```ts
+// A meter of eight channels on a page
+import { Pod22Rack8 } from '../web/pod22-micro';
+
+const bars = new Pod22Rack8(document.querySelector<HTMLElement>('#bars')!, 8);
+const levels = { peak: Array(8).fill(-12), rms: Array(8).fill(-18) }; // dBFS for each channel
+const frame = () => { bars.render(levels); requestAnimationFrame(frame); }; // null = no signal
+frame();
+```
+
+Build and test:
+
+```sh
+# the face, in the XTM
+git clone --recurse-submodules https://github.com/WardBeckSystems/XTM.WBSps.ca && cd XTM.WBSps.ca
+npm install && npx vite
+```
+<!-- /made:build -->
+
+Build it with any TypeScript bundler, in the folder that holds this repo and the XTM's `src/`.
+
+## Reuse it
+
+<!-- made:reuse -->
+- **As a face**: the XTM mounts this repo as `POD22.WBSps.ca/`. The face imports the parts that it shares (the module shell, the dot screens) from the `src/` of the XTM, so it runs inside the XTM or a page with that folder. The XTM uses it so (`src/app.ts`):
+
+  ```ts
+  import { Pod22View } from '../POD22.WBSps.ca/web/pod22-view';
+  ```
+- **Licence**: Apache 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Keep the notices. Ward-Beck Systems is a trademark; the licence does not cover the name.
+<!-- /made:reuse -->
+
+- **One bar or many:** `Pod22Rack8` (N channels, in pairs), `Pod22Micro` (one pair or one bar), `Pod22View` (the long meter).
+- **The numbers only:** `computeLit` in `web/pod22/ballistics.ts` gives the lit lamps of a frame.
+
+Mounted in [XTM.WBSps.ca](https://github.com/WardBeckSystems/XTM.WBSps.ca) as `POD22.WBSps.ca/`. Other module repos
+import the micro POD-22 through the XTM shell `src/meters/pod22.ts`.
+
+## Test
+
+<!-- made:test -->
+The tests and the procedure by hand: [TEST.md](TEST.md). From the XTM's folder:
+
+```sh
+node tools/module-test.mjs POD22.WBSps.ca
+```
+<!-- /made:test -->
 
 ## Files
 
@@ -41,31 +179,6 @@ The POD-22 has no Tap code of its own. The levels come from the browser's meter 
 | `test/check-pod22-ballistics.mjs` | Checks that BS1 turns the hold dot on and off and that the decay rates are the POD-22 rates |
 | `module.json` | The card of the meter: its model number, its archive module, its core code and its guide |
 | `test/module-test.json` | The checks for `tools/module-test.mjs` (see [TEST.md](TEST.md)) |
-
-## Build with it
-
-A meter of eight channels on a page:
-
-```ts
-import { Pod22Rack8 } from './POD22.WBSps.ca/web/pod22-micro';
-
-const bars = new Pod22Rack8(document.querySelector<HTMLElement>('#bars')!, 8);
-const levels = { peak: Array(8).fill(-12), rms: Array(8).fill(-18) }; // dBFS for each channel
-const frame = () => { bars.render(levels); requestAnimationFrame(frame); }; // null = no signal
-frame();
-```
-
-Build it with any TypeScript bundler, in the folder that holds this repo and the XTM's `src/`.
-
-## Reuse it
-
-- **One bar or many:** `Pod22Rack8` (N channels, in pairs), `Pod22Micro` (one pair or one bar), `Pod22View` (the long meter).
-- **The numbers only:** `computeLit` in `web/pod22/ballistics.ts` gives the lit lamps of a frame.
-
-Mounted in [XTM.WBSps.ca](https://github.com/WardBeckSystems/XTM.WBSps.ca) as `POD22.WBSps.ca/`. Other module repos
-import the micro POD-22 through the XTM shell `src/meters/pod22.ts`.
-
-Test procedure and link check: [TEST.md](TEST.md).
 
 ## Licence
 
