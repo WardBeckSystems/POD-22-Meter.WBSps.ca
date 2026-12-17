@@ -4,6 +4,7 @@
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
 | **POD-22 Stereo Loudness Bar** | LEFT AND RIGHT ON A ROW OF LAMPS | [#loudness](https://xtm.wbsps.ca/#loudness) | [POD22](https://github.com/WardBeckSystems/PRODUCTS.PODS/tree/main/POD22) | [web/pod22](https://github.com/WardBeckSystems/POD-22-Meter.WBSps.ca/tree/main/web/pod22) |
+| **AMS-81 5.1 Strip** | SIX CHANNELS IN THREE PAIRS | [#loudness](https://xtm.wbsps.ca/#loudness) | new; from [AMS8-1](https://github.com/WardBeckSystems/PRODUCTS.AMS/tree/main/AMS8-1) | [web](https://github.com/WardBeckSystems/POD-22-Meter.WBSps.ca/tree/main/web) |
 <!-- /made:top -->
 
 The **POD-22** of the Ward-Beck XTM: the long LED meter under the dials, both channels, every segment a lamp from
@@ -14,6 +15,7 @@ small form, the **micro POD-22** (the AMS-81's vertical VU, the transmitters' an
 
 <!-- made:front -->
 <img src="docs/front.png" alt="The front of the POD-22 Stereo Loudness Bar" width="560">
+<img src="docs/front-ams-81-5-1-strip.png" alt="The front of the AMS-81 5.1 Strip" width="560">
 <!-- /made:front -->
 
 ## In its bucket
@@ -22,15 +24,32 @@ small form, the **micro POD-22** (the AMS-81's vertical VU, the transmitters' an
 <img src="docs/bucket.png" alt="The meters of the XTM, above its buckets" width="100%">
 <!-- /made:bucket -->
 
+## Its board
+
+<!-- made:board -->
+Hold the end of the scale, at PK, for 0.6 s: the board opens.
+
+<img src="docs/pcb.png" alt="The board: IN, GUIDE, CIRCUIT, SETTINGS, OUT" width="100%">
+<!-- /made:board -->
+
 ## How to use
 
 <!-- made:use -->
 Open the XTM at [#loudness](https://xtm.wbsps.ca/#loudness).
 
+**POD-22 Stereo Loudness Bar**
+
 1. PICK an input on the console.
 2. SET the level so that VU RANGE lights.
 3. WATCH PEAK RANGE light on loud parts.
 4. WATCH DISTORTION RANGE. Light there means too loud.
+
+**AMS-81 5.1 Strip**
+
+1. PICK an input on the console.
+2. WATCH L and R on the first pair.
+3. WATCH C and LFE on the second pair.
+4. WATCH Ls and Rs on the last pair.
 <!-- /made:use -->
 
 The steps are in [module.json](module.json). The POD-22 has no module of its own: it is the row

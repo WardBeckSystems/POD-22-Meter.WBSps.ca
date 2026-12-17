@@ -17,6 +17,25 @@
         "WATCH PEAK RANGE light on loud parts.",
         "WATCH DISTORTION RANGE. Light there means too loud."
       ]
+    },
+    {
+      "model": "AMS-81",
+      "name": "5.1 Strip",
+      "foot": "5.1 STRIP",
+      "does": "SIX CHANNELS IN THREE PAIRS",
+      "view": "loudness",
+      "archive": null,
+      "from": { "repo": "WardBeckSystems/PRODUCTS.AMS", "path": "AMS8-1" },
+      "core": { "repo": "WardBeckSystems/POD-22-Meter.WBSps.ca", "path": "web", "crate": null },
+      "engine": null,
+      "meter": "page",
+      "io": { "in": "audio", "out": "none" },
+      "guide": [
+        "PICK an input on the console.",
+        "WATCH L and R on the first pair.",
+        "WATCH C and LFE on the second pair.",
+        "WATCH Ls and Rs on the last pair."
+      ]
     }
   ]
 }
