@@ -14,7 +14,7 @@
       "guide": [
         "HOLD input key 1 to open the list.",
         "PICK a source with music.",
-        "SET the level so that VU RANGE lights.",
+        "WATCH VU RANGE light at a normal level.",
         "WATCH PEAK RANGE light on loud parts.",
         "WATCH DISTORTION RANGE. Light there means too loud."
       ]

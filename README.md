@@ -41,7 +41,7 @@ Open the XTM at [#loudness](https://xtm.wbsps.ca/#loudness).
 
 1. HOLD input key 1 to open the list.
 2. PICK a source with music.
-3. SET the level so that VU RANGE lights.
+3. WATCH VU RANGE light at a normal level.
 4. WATCH PEAK RANGE light on loud parts.
 5. WATCH DISTORTION RANGE. Light there means too loud.
 
