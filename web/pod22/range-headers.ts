@@ -2,11 +2,11 @@
 /**
  * The POD-22 range legends below the LED rows (nothing on top).
  *
- * Why: the SVG text is kept exactly, so the markup does not change. Used by: svg-shell.ts.
+ * Why: the SVG (Scalable Vector Graphics) text is kept exactly, so the markup does not change. Used by: svg-shell.ts.
  */
 
-/** The legends of the extended range: INFINITE SILENCE / VU RANGE / PEAK RANGE / DISTORTION RANGE. */
-export const EXT_RANGE_HEADERS = `
+/** The legends of the extended range: INFINITE SILENCE / the VU (Volume Unit) RANGE / PEAK RANGE / DISTORTION RANGE. */
+export const EXTENDED_RANGE_HEADERS = `
         <!-- Section 0: INFINITE SILENCE (Below -45 dBFS, added on left) -->
         <g class="pod-section-silence">
           <line x1="66" y1="182" x2="150" y2="182" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
@@ -37,7 +37,7 @@ export const EXT_RANGE_HEADERS = `
         `;
 
 /** The legends of the standard range: VU RANGE / PEAK RANGE. */
-export const STD_RANGE_HEADERS = `
+export const STANDARD_RANGE_HEADERS = `
         <!-- Standard 2-Section VU & Peak Range -->
         <g class="pod-section-vu">
           <line x1="434" y1="182" x2="940" y2="182" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/>

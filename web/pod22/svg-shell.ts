@@ -1,46 +1,46 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * The static SVG shell of the POD-22: the bezel slots, the LED bodies, the diffuser cores, the scale numerals in the
+ * The static SVG (Scalable Vector Graphics) shell of the POD-22: the bezel slots, the LED bodies, the diffuser cores, the scale numerals in the
  * centre and the range legends.
  *
  * Why: the view builds it one time for each range or theme change, and then changes only the lamps. Used by:
  * pod22-view.ts.
  */
 
-import { EXT_RANGE_HEADERS, STD_RANGE_HEADERS } from './range-headers';
+import { EXTENDED_RANGE_HEADERS, STANDARD_RANGE_HEADERS } from './range-headers';
 
 /** The view state that the shell builder reads. */
 export interface Pod22ShellSource {
-  readonly PW: number;
-  readonly PH: number;
-  readonly minP: number;
-  readonly maxP: number;
+  readonly WIDTH: number;
+  readonly HEIGHT: number;
+  readonly lowestPosition: number;
+  readonly highestPosition: number;
   readonly SCALE: readonly string[];
   readonly extendedLed22: boolean;
-  segX(p: number): number;
-  scaleNumColor(p: number, lb?: string): string;
+  segmentCentre(position: number): number;
+  scaleNumberColor(position: number, label?: string): string;
 }
 
 /** Gives the SVG of the POD-22 shell. */
-export function buildPod22Shell(v: Pod22ShellSource): string {
-    const L = (x: number, y: number, w: number, h: number, row: number, p: number, title?: string): string => {
-      const x0 = (x - w / 2).toFixed(1);
-      const y0 = (y - h / 2).toFixed(1);
+export function buildPod22Shell(view: Pod22ShellSource): string {
+    const slot = (horizontalCentre: number, verticalCentre: number, width: number, height: number, row: number, position: number, title?: string): string => {
+      const left = (horizontalCentre - width / 2).toFixed(1);
+      const top = (verticalCentre - height / 2).toFixed(1);
       return `
-        <g id="pod_slot_${row}_${p}">
+        <g id="pod_slot_${row}_${position}">
           <!-- Smoked Bezel Slot -->
-          <rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="3" fill="#06080a" stroke="#171b22" stroke-width="1.2"/>
+          <rect x="${left}" y="${top}" width="${width}" height="${height}" rx="3" fill="#06080a" stroke="#171b22" stroke-width="1.2"/>
           <!-- Dimmer Smoky Diffuse LED Body -->
-          <rect id="pod_led_${row}_${p}" x="${(parseFloat(x0) + 1.5).toFixed(1)}" y="${(parseFloat(y0) + 1.5).toFixed(1)}"
-                width="${w - 3}" height="${h - 3}" rx="2" fill="#111317" opacity="0.16"/>
+          <rect id="pod_led_${row}_${position}" x="${(parseFloat(left) + 1.5).toFixed(1)}" y="${(parseFloat(top) + 1.5).toFixed(1)}"
+                width="${width - 3}" height="${height - 3}" rx="2" fill="#111317" opacity="0.16"/>
           <!-- Internal Smoky Diffuser Core Reflection -->
-          <rect id="pod_core_${row}_${p}" x="${(x - 2).toFixed(1)}" y="${(parseFloat(y0) + 5).toFixed(1)}"
-                width="4" height="${h - 10}" rx="2" fill="#ffffff" opacity="0"/>
+          <rect id="pod_core_${row}_${position}" x="${(horizontalCentre - 2).toFixed(1)}" y="${(parseFloat(top) + 5).toFixed(1)}"
+                width="4" height="${height - 10}" rx="2" fill="#ffffff" opacity="0"/>
           ${title ? `<title>${title}</title>` : ''}
         </g>`;
     };
 
-    let s = `<svg viewBox="0 0 ${v.PW} ${v.PH}" role="img" aria-label="Ward-Beck Systems POD-22 Loudness Bar" style="width:100%;display:block;border-radius:0">
+    let svg = `<svg viewBox="0 0 ${view.WIDTH} ${view.HEIGHT}" role="img" aria-label="Ward-Beck Systems POD-22 Loudness Bar" style="width:100%;display:block;border-radius:0">
       <defs>
         <!-- The LED bloom is a picture made one time for each colour (dom.ts glowUrl), not a filter. -->
 
@@ -56,53 +56,51 @@ export function buildPod22Shell(v: Pod22ShellSource): string {
       </defs>
 
       <!-- Seamless Dark Borderless Console Surface -->
-      <rect class="p22-bg" width="${v.PW}" height="${v.PH}" fill="#08090b"/>
+      <rect class="p22-bg" width="${view.WIDTH}" height="${view.HEIGHT}" fill="#08090b"/>
 
       <!-- ================= Borderless Meter Sections ================= -->
       <g id="pod_sections">
-        <!-- Vertical Bargraphs (32w x 54h, tight 46px pitch) -->
+        <!-- Vertical Bargraphs (32 wide x 54 high, tight 46 pixel pitch) -->
         <!-- Row 0: Left Channel -->
         ${(() => {
-          let rs = '';
-          for (let p = v.minP; p <= v.maxP; p++) {
-            const idx = p - v.minP;
-            const label = v.SCALE[idx] ?? '';
-            rs += L(v.segX(p), 38, 32, 54, 0, p, `Left ${label}`);
+          let slots = '';
+          for (let position = view.lowestPosition; position <= view.highestPosition; position++) {
+            const label = view.SCALE[position - view.lowestPosition] ?? '';
+            slots += slot(view.segmentCentre(position), 38, 32, 54, 0, position, `Left ${label}`);
           }
-          return rs;
+          return slots;
         })()}
 
         <!-- Center Numerical Scale Markings -->
-        ${v.SCALE.map((lb, idx) => {
-          const p = v.minP + idx;
-          const x = v.segX(p);
-          const isZero = p === 25;
-          const isOne = p === 24 || p === 26; // -1 and +1
-          const isPk = p === v.maxP;
-          const col = v.scaleNumColor(p, lb);
+        ${view.SCALE.map((label, index) => {
+          const position = view.lowestPosition + index;
+          const centre = view.segmentCentre(position);
+          const isZero = position === 25;
+          const isOne = position === 24 || position === 26; // -1 and +1
+          const isPeak = position === view.highestPosition;
+          const colour = view.scaleNumberColor(position, label);
           return `
-            ${isZero ? `<polygon points="${x - 4.5},68 ${x + 4.5},68 ${x},76" fill="#ef4444"/>
-                        <polygon points="${x - 4.5},106 ${x + 4.5},106 ${x},98" fill="#ef4444"/>` : ''}
-            <text x="${x}" y="87" dominant-baseline="central" font-size="${isZero || isPk ? 13 : (isOne ? 12 : 11)}" font-weight="${isZero || isPk || isOne || p >= 40 ? '900' : '700'}"
-                  fill="${col}" text-anchor="middle" font-family="ui-monospace, monospace">${lb}</text>`;
+            ${isZero ? `<polygon points="${centre - 4.5},68 ${centre + 4.5},68 ${centre},76" fill="#ef4444"/>
+                        <polygon points="${centre - 4.5},106 ${centre + 4.5},106 ${centre},98" fill="#ef4444"/>` : ''}
+            <text x="${centre}" y="87" dominant-baseline="central" font-size="${isZero || isPeak ? 13 : (isOne ? 12 : 11)}" font-weight="${isZero || isPeak || isOne || position >= 40 ? '900' : '700'}"
+                  fill="${colour}" text-anchor="middle" font-family="ui-monospace, monospace">${label}</text>`;
         }).join('')}
 
         <!-- Row 1: Right Channel -->
         ${(() => {
-          let rs = '';
-          for (let p = v.minP; p <= v.maxP; p++) {
-            const idx = p - v.minP;
-            const label = v.SCALE[idx] ?? '';
-            rs += L(v.segX(p), 136, 32, 54, 1, p, `Right ${label}`);
+          let slots = '';
+          for (let position = view.lowestPosition; position <= view.highestPosition; position++) {
+            const label = view.SCALE[position - view.lowestPosition] ?? '';
+            slots += slot(view.segmentCentre(position), 136, 32, 54, 1, position, `Right ${label}`);
           }
-          return rs;
+          return slots;
         })()}
 
         <!-- Range Headers Below Meter Segments (Nothing On Top) -->
-        ${v.extendedLed22 ? EXT_RANGE_HEADERS : STD_RANGE_HEADERS}
+        ${view.extendedLed22 ? EXTENDED_RANGE_HEADERS : STANDARD_RANGE_HEADERS}
       </g>
 
     </svg>`;
 
-    return s;
+    return svg;
 }
