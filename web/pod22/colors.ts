@@ -17,7 +17,7 @@ export const LED_OFF_FILL = '#111317';
  */
 const MXL: Record<string, string> = { '#22c55e': '#3b82f6', '#10b981': '#38bdf8', '#facc15': '#a855f7' };
 /**
- * Gives 'mxl' or '': the colour set that segColor and scaleNumberColor give now. The BAR setting COLOURS (body
+ * Gives 'mxl' or '': the colour set that segmentColor and scaleNumberColor give now. The BAR setting COLOURS (body
  * data-bar-colors: auto · classic · mxl_blue) picks it; auto follows the theme. It is a setting of the VU, the
  * PPM (Peak Programme Meter) and the bar graph (user, 2026-12-13: "the MXL blue should be a vu and PPM and Bar graph
  * setting"). Why: the views build again when it changes.
@@ -34,7 +34,7 @@ const themed = (colour: string): string => (colorTheme() && MXL[colour]) || colo
 
 /** Gives the lit colour of segment `position` in the active theme. Why the short name: the XTM's
  *  src/modules/venue/meter-column.ts imports it (tools/expanded_variable_sweep/COORDINATED.md). */
-export function segColor(position: number, highestPosition: number): string {
+export function segmentColor(position: number, highestPosition: number): string {
   return themed(segmentBase(position, highestPosition));
 }
 

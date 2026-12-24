@@ -95,8 +95,8 @@ The POD-22 has no Tap code of its own. The levels come from the browser's meter 
 | `const DECAY_DB_PER_S` | [web/pod22/ballistics.ts](web/pod22/ballistics.ts) | The release rate of each decay type, in dB/s. |
 | `computeLit(st, levels, powered, dt)` | [web/pod22/ballistics.ts](web/pod22/ballistics.ts) | Gives the segments that are lit in this frame, and moves the runtime state forward. |
 | `const LED_OFF_FILL` | [web/pod22/colors.ts](web/pod22/colors.ts) | The fill of an unlit segment. |
-| `const colorTheme` | [web/pod22/colors.ts](web/pod22/colors.ts) | Gives 'mxl' or '': the colour set that segColor and scaleNumColor give now. |
-| `segColor(p, maxP)` | [web/pod22/colors.ts](web/pod22/colors.ts) | Gives the lit colour of segment p in the active theme. |
+| `const colorTheme` | [web/pod22/colors.ts](web/pod22/colors.ts) | Gives 'mxl' or '': the colour set that segmentColor and scaleNumColor give now. |
+| `segmentColor(p, maxP)` | [web/pod22/colors.ts](web/pod22/colors.ts) | Gives the lit colour of segment p in the active theme. |
 | `scaleNumColor(p, maxP)` | [web/pod22/colors.ts](web/pod22/colors.ts) | Gives the colour of the scale numeral at p in the active theme. |
 | `bindPod22Dom(container, cache, minP, maxP)` | [web/pod22/dom.ts](web/pod22/dom.ts) | Finds the LED and core elements of each segment in the container, and clears the last lit state. |
 | `applyLit(cache, lit, minP, maxP, colorOf)` | [web/pod22/dom.ts](web/pod22/dom.ts) | Changes the attributes of only the segments whose lit state changed (no teardown). |

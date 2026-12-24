@@ -17,7 +17,7 @@ import {
   type Pod22DipSwitch
 } from './pod22/scale';
 import { POD22_WIDTH, POD22_HEIGHT, segmentCentre } from './pod22/positions';
-import { segColor, scaleNumberColor, colorTheme } from './pod22/colors';
+import { segmentColor, scaleNumberColor, colorTheme } from './pod22/colors';
 import { buildPod22Shell } from './pod22/svg-shell';
 import { computeLit, frameSeconds } from './pod22/ballistics';
 import { bindPod22Dom, applyLit } from './pod22/dom';
@@ -114,7 +114,7 @@ export class Pod22View {
 
   /** Gives the lit colour of segment `position`. */
   segmentColor(position: number): string {
-    return segColor(position, this.highestPosition);
+    return segmentColor(position, this.highestPosition);
   }
 
   /** Gives the colour of the scale numeral at `position` (the label is not used). */
