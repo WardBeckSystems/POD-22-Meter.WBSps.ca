@@ -50,6 +50,7 @@ export class Surround51 {
     if (on === this.showsSystem) return;
     this.showsSystem = on;
     this.build(on ? SYSTEM : PAIRS);
+    this.host.classList.toggle('p22-system', on); // wireframe hides the computer's pairs (css/themes/wireframe.css)
     this.host.title = on ? 'L / R: the sound. CPU, RAM, LOAD (the load for each core) and SWAP of this computer, from the TAP' : '5.1: every channel of the TAP\'s meter tap (a stereo source on L / R)';
   }
 
