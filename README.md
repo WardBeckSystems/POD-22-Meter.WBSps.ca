@@ -89,38 +89,38 @@ The POD-22 has no Tap code of its own. The levels come from the browser's meter 
 
 | Export | File | What it is |
 |---|---|---|
-| `pairFrame(lv, a, b)` | [web/pair-frame.ts](web/pair-frame.ts) | Gives the frame of one stereo pair (channels a and b): the RMS sets the bar (0 VU = −18 dBFS), the peak sets the hold dot and PK. |
-| `emptyLitMap(minP, maxP)` | [web/pod22/ballistics.ts](web/pod22/ballistics.ts) | Gives a map with all segments off. |
-| `frameDt(now, lastTime)` | [web/pod22/ballistics.ts](web/pod22/ballistics.ts) | Gives the seconds since lastTime, kept in 1 ms … 100 ms. |
-| `const DECAY_DB_PER_S` | [web/pod22/ballistics.ts](web/pod22/ballistics.ts) | The release rate of each decay type, in dB/s. |
-| `computeLit(st, levels, powered, dt)` | [web/pod22/ballistics.ts](web/pod22/ballistics.ts) | Gives the segments that are lit in this frame, and moves the runtime state forward. |
+| `pairFrame(levels, left, right)` | [web/pair-frame.ts](web/pair-frame.ts) | Gives the frame of one stereo pair (channels `left` and `right`): the RMS sets the bar (0 VU (Volume Unit) = −18 decibels full scale), the peak sets the hold … |
+| `emptyLitMap(lowestPosition, highestPosition)` | [web/pod22/ballistics.ts](web/pod22/ballistics.ts) | Gives a map with all segments off. |
+| `frameSeconds(now, lastTime)` | [web/pod22/ballistics.ts](web/pod22/ballistics.ts) | Gives the seconds since lastTime, kept in 1 … 100 milliseconds. |
+| `const DECAY_DECIBELS_PER_SECOND` | [web/pod22/ballistics.ts](web/pod22/ballistics.ts) | The release rate of each decay type, in decibels a second. |
+| `computeLit(state, levels, powered, seconds)` | [web/pod22/ballistics.ts](web/pod22/ballistics.ts) | Gives the segments that are lit in this frame, and moves the runtime state forward. |
 | `const LED_OFF_FILL` | [web/pod22/colors.ts](web/pod22/colors.ts) | The fill of an unlit segment. |
-| `const colorTheme` | [web/pod22/colors.ts](web/pod22/colors.ts) | Gives 'mxl' or '': the colour set that segmentColor and scaleNumColor give now. |
-| `segmentColor(p, maxP)` | [web/pod22/colors.ts](web/pod22/colors.ts) | Gives the lit colour of segment p in the active theme. |
-| `scaleNumColor(p, maxP)` | [web/pod22/colors.ts](web/pod22/colors.ts) | Gives the colour of the scale numeral at p in the active theme. |
-| `bindPod22Dom(container, cache, minP, maxP)` | [web/pod22/dom.ts](web/pod22/dom.ts) | Finds the LED and core elements of each segment in the container, and clears the last lit state. |
-| `applyLit(cache, lit, minP, maxP, colorOf)` | [web/pod22/dom.ts](web/pod22/dom.ts) | Changes the attributes of only the segments whose lit state changed (no teardown). |
-| `const POD22_PW` | [web/pod22/positions.ts](web/pod22/positions.ts) | The width of the SVG canvas. |
-| `const POD22_PH` | [web/pod22/positions.ts](web/pod22/positions.ts) | The height of the SVG canvas. |
-| `const SEG_W` | [web/pod22/positions.ts](web/pod22/positions.ts) | The size of a vertical bargraph slot: 32 wide × 54 high, with a 46 px pitch. |
-| `const SEG_H` | [web/pod22/positions.ts](web/pod22/positions.ts) | The slot height. |
-| `const SEG_PITCH` | [web/pod22/positions.ts](web/pod22/positions.ts) | The segment pitch. |
-| `const ROW_Y` | [web/pod22/positions.ts](web/pod22/positions.ts) | The centre y of each LED row: 0 = left channel, 1 = right channel. |
-| `segX(p)` | [web/pod22/positions.ts](web/pod22/positions.ts) | Gives the centre x of segment position p (p = 25 is 0 VU at the canvas centre). |
-| `const EXT_RANGE_HEADERS` | [web/pod22/range-headers.ts](web/pod22/range-headers.ts) | The legends of the extended range: INFINITE SILENCE / VU RANGE / PEAK RANGE / DISTORTION RANGE. |
-| `const STD_RANGE_HEADERS` | [web/pod22/range-headers.ts](web/pod22/range-headers.ts) | The legends of the standard range: VU RANGE / PEAK RANGE. |
-| `const SCALE_STD` | [web/pod22/scale.ts](web/pod22/scale.ts) | The labels of the standard range (PR … PK). |
-| `const THRESHOLDS_STD` | [web/pod22/scale.ts](web/pod22/scale.ts) | The dB thresholds of the standard range (one for each label before PK). |
-| `const SCALE_EXT` | [web/pod22/scale.ts](web/pod22/scale.ts) | The labels of the extended range (−100 … PK). |
-| `const THRESHOLDS_EXT` | [web/pod22/scale.ts](web/pod22/scale.ts) | The dB thresholds of the extended range. |
-| `minPos(extended)` | [web/pod22/scale.ts](web/pod22/scale.ts) | Gives the first segment position (p) of the range. |
-| `maxPos(extended)` | [web/pod22/scale.ts](web/pod22/scale.ts) | Gives the last segment position (p) of the range (the PK overload LED). |
+| `const colorTheme` | [web/pod22/colors.ts](web/pod22/colors.ts) | Gives 'mxl' or '': the colour set that segmentColor and scaleNumberColor give now. |
+| `segmentColor(position, highestPosition)` | [web/pod22/colors.ts](web/pod22/colors.ts) | Gives the lit colour of segment `position` in the active theme. |
+| `scaleNumberColor(position, highestPosition)` | [web/pod22/colors.ts](web/pod22/colors.ts) | Gives the colour of the scale numeral at `position` in the active theme. |
+| `bindPod22Dom(container, cache, lowestPosition, highestPosition)` | [web/pod22/dom.ts](web/pod22/dom.ts) | Finds the LED and core elements of each segment in the container, and clears the last lit state. |
+| `applyLit(cache, lit, lowestPosition, highestPosition, colorOf)` | [web/pod22/dom.ts](web/pod22/dom.ts) | Changes the attributes of only the segments whose lit state changed (no teardown). |
+| `const POD22_WIDTH` | [web/pod22/positions.ts](web/pod22/positions.ts) | The width of the SVG canvas. |
+| `const POD22_HEIGHT` | [web/pod22/positions.ts](web/pod22/positions.ts) | The height of the SVG canvas. |
+| `const SEGMENT_WIDTH` | [web/pod22/positions.ts](web/pod22/positions.ts) | The size of a vertical bargraph slot: 32 wide × 54 high, with a 46 pixel pitch. |
+| `const SEGMENT_HEIGHT` | [web/pod22/positions.ts](web/pod22/positions.ts) | The slot height. |
+| `const SEGMENT_PITCH` | [web/pod22/positions.ts](web/pod22/positions.ts) | The segment pitch. |
+| `const ROW_CENTRES` | [web/pod22/positions.ts](web/pod22/positions.ts) | The vertical centre of each LED row: 0 = left channel, 1 = right channel. |
+| `segmentCentre(position)` | [web/pod22/positions.ts](web/pod22/positions.ts) | Gives the centre of segment `position` across the canvas (position 25 is 0 VU (Volume Unit) at the canvas centre). |
+| `const EXTENDED_RANGE_HEADERS` | [web/pod22/range-headers.ts](web/pod22/range-headers.ts) | The legends of the extended range: INFINITE SILENCE / the VU (Volume Unit) RANGE / PEAK RANGE / DISTORTION RANGE. |
+| `const STANDARD_RANGE_HEADERS` | [web/pod22/range-headers.ts](web/pod22/range-headers.ts) | The legends of the standard range: VU RANGE / PEAK RANGE. |
+| `const SCALE_STANDARD` | [web/pod22/scale.ts](web/pod22/scale.ts) | The labels of the standard range (PR … the peak lamp). |
+| `const THRESHOLDS_STANDARD` | [web/pod22/scale.ts](web/pod22/scale.ts) | The decibel thresholds of the standard range (one for each label before the peak lamp). |
+| `const SCALE_EXTENDED` | [web/pod22/scale.ts](web/pod22/scale.ts) | The labels of the extended range (−100 … the peak lamp). |
+| `const THRESHOLDS_EXTENDED` | [web/pod22/scale.ts](web/pod22/scale.ts) | The decibel thresholds of the extended range. |
+| `firstPosition(extended)` | [web/pod22/scale.ts](web/pod22/scale.ts) | Gives the first segment position of the range. |
+| `lastPosition(extended)` | [web/pod22/scale.ts](web/pod22/scale.ts) | Gives the last segment position of the range (the peak overload LED). |
 | `scaleFor(extended)` | [web/pod22/scale.ts](web/pod22/scale.ts) | Gives the labels of the range. |
 | `thresholdsFor(extended)` | [web/pod22/scale.ts](web/pod22/scale.ts) | Gives the thresholds of the range. |
-| `dbToSegmentIndex(db, extended, thresholds)` | [web/pod22/scale.ts](web/pod22/scale.ts) | Gives the highest segment index whose threshold the level reaches, or −1 (all off). |
-| `buildPod22Shell(v)` | [web/pod22/svg-shell.ts](web/pod22/svg-shell.ts) | Gives the SVG of the POD-22 shell. |
+| `decibelsToSegmentIndex(decibels, extended, thresholds)` | [web/pod22/scale.ts](web/pod22/scale.ts) | Gives the highest segment index whose threshold the level reaches, or −1 (all off). |
+| `buildPod22Shell(view)` | [web/pod22/svg-shell.ts](web/pod22/svg-shell.ts) | Gives the SVG of the POD-22 shell. |
 | `class Pod22Micro` | [web/pod22-micro.ts](web/pod22-micro.ts) | A micro POD-22: a stereo pair or one bar, with the POD-22's runtime and a small shell. |
-| `class Pod22Rack8` | [web/pod22-micro.ts](web/pod22-micro.ts) | Four micro POD-22s side by side for CH1 … CH8 (stereo spacing between the pairs), or one bar in each `[data-meter-ch]` slot of the host (the AMS-81: a meter … |
+| `class Pod22Rack8` | [web/pod22-micro.ts](web/pod22-micro.ts) | Four micro POD-22s side by side for channels 1 … 8 (CH1 … CH8 on the legends; stereo spacing between the pairs), or one bar in each `[data-meter-ch]` slot of … |
 | `class Pod22View` | [web/pod22-view.ts](web/pod22-view.ts) | The POD-22: its settings, its runtime state and its DOM cache. |
 | `class Surround51` | [web/surround-pods.ts](web/surround-pods.ts) | The 5.1 strip in the POD-22's wrapper. |
 
@@ -200,6 +200,17 @@ node tools/module-test.mjs POD22.WBSps.ca
 | `test/check-pod22-ballistics.mjs` | Checks that BS1 turns the hold dot on and off and that the decay rates are the POD-22 rates |
 | `module.json` | The card of the meter: its model number, its archive module, its core code and its guide |
 | `test/module-test.json` | The checks for `tools/module-test.mjs` (see [TEST.md](TEST.md)) |
+
+## MIDI 2.0
+
+The MIDI (Musical Instrument Digital Interface) 2.0 profile is a draft: [midi/README.md](midi/README.md) and
+[midi/profile.json](midi/profile.json). `tools/midi2_profiles.py` writes these files. Do not edit them by hand.
+The POD-22 has no Tap plugin, so it is not a MIDI 2.0 device.
+
+## Install and deploy
+
+The POD-22 has a face only. It needs no Tap build. This repository is the submodule `POD22.WBSps.ca` of the XTM
+(Ward-Beck XTM console). Run `npm run build` in the XTM. The XTM maintainer publishes the site with `./deploy.sh`.
 
 ## Licence
 
