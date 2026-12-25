@@ -56,7 +56,7 @@ export class Pod22Micro extends Pod22View {
    * wider, user 2026-12-04: "each needs to be wider"). Why: the standard range and the VU (Volume Unit) scale mode suit
    * a small bar.
    */
-  constructor(container: HTMLElement | null, readonly labels: [string, string] | [string], private barWidth = BAR_WIDTH) {
+  constructor(container: HTMLElement | null, readonly labels: [string, string] | [string], private barWidth = BAR_WIDTH, private coarse = false) {
     super(container);
     this.extendedLed22 = false;
     this.scaleMode = 'vu';
@@ -71,16 +71,16 @@ export class Pod22Micro extends Pod22View {
   /** The height of the SVG. */
   get svgHeight(): number { return TOP + this.segments.length * this.pitch + (this.mono ? TOP : this.wide ? 16 : 12); }
   /** The segment pitch for this bar width. */
-  private get pitch(): number { return this.wide ? WIDE_PITCH : PITCH; }
+  private get pitch(): number { return this.wide || this.coarse ? WIDE_PITCH : PITCH; }
   /** The segment height for this bar width. */
-  private get segmentHeight(): number { return this.wide ? WIDE_SEGMENT_HEIGHT : SEGMENT_HEIGHT; }
+  private get segmentHeight(): number { return this.wide || this.coarse ? WIDE_SEGMENT_HEIGHT : SEGMENT_HEIGHT; }
   /** The segments that are drawn, the top (the peak lamp) first: all of them, or the sixteen of the wide strip.
    *  Kept after the first call. */
   private drawnSegments: number[] | null = null;
   private get segments(): number[] {
     if (this.drawnSegments) return this.drawnSegments;
     const all: number[] = [];
-    for (let position = this.highestPosition; position >= this.lowestPosition; position--) if (!this.wide || WIDE_SEGMENTS.has(this.SCALE[position - this.lowestPosition] ?? '')) all.push(position);
+    for (let position = this.highestPosition; position >= this.lowestPosition; position--) if (!(this.wide || this.coarse) || WIDE_SEGMENTS.has(this.SCALE[position - this.lowestPosition] ?? '')) all.push(position);
     return (this.drawnSegments = all);
   }
 
@@ -134,7 +134,7 @@ export class Pod22Rack8 {
   private duo: [number, number][] = [];
 
   /** Builds the pods in the host: wide pairs in the slots, one bar in each slot, or four pairs. Why: the three layouts. */
-  constructor(host: HTMLElement, channels = 8, pairs = false) {
+  constructor(host: HTMLElement, channels = 8, pairs = false, coarse = false) {
     const slots = [...host.querySelectorAll<HTMLElement>('[data-meter-ch]')];
     if (slots.length && pairs) {
       const slotChannels = slots.map((slot) => +slot.dataset.meterCh!);
@@ -155,7 +155,7 @@ export class Pod22Rack8 {
         const channel = +cell.dataset.meterCh!;
         cell.innerHTML = '';
         this.channels.push(channel);
-        this.pods.push(new Pod22Micro(cell, [`CH${channel + 1}`]));
+        this.pods.push(new Pod22Micro(cell, [`CH${channel + 1}`], BAR_WIDTH, coarse));
       }
       return;
     }
