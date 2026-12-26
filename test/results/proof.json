@@ -1,0 +1,118 @@
+{
+ "format": 1,
+ "units": {
+  "api": {
+   "format": 1,
+   "unit": "api",
+   "status": "skipped",
+   "why": "--no-api",
+   "date": "2026-12-26T13:32:44Z",
+   "fingerprint": "5e4e2fea0233c89bf33ff79bd1dfec85c5ae20039b26d9772e48ddb10b4c1070",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "f8385d72ea53e05dcc52b66c3a838ba6a734aa5f",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "68c7cde469f1"
+  },
+  "checks": {
+   "format": 1,
+   "unit": "checks",
+   "status": "pass",
+   "why": "1 ran",
+   "date": "2026-12-26T13:32:44Z",
+   "fingerprint": "5e4e2fea0233c89bf33ff79bd1dfec85c5ae20039b26d9772e48ddb10b4c1070",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "f8385d72ea53e05dcc52b66c3a838ba6a734aa5f",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "68c7cde469f1"
+  },
+  "golden": {
+   "format": 1,
+   "unit": "golden",
+   "status": "pass",
+   "why": "1 view(s) as stored",
+   "date": "2026-12-26T13:32:44Z",
+   "fingerprint": "5e4e2fea0233c89bf33ff79bd1dfec85c5ae20039b26d9772e48ddb10b4c1070",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "f8385d72ea53e05dcc52b66c3a838ba6a734aa5f",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "68c7cde469f1"
+  },
+  "links": {
+   "format": 1,
+   "unit": "links",
+   "status": "pass",
+   "why": "3 pages, 34 links, external skipped",
+   "date": "2026-12-26T13:32:44Z",
+   "fingerprint": "5e4e2fea0233c89bf33ff79bd1dfec85c5ae20039b26d9772e48ddb10b4c1070",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "f8385d72ea53e05dcc52b66c3a838ba6a734aa5f",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "68c7cde469f1"
+  },
+  "rust": {
+   "format": 1,
+   "unit": "rust",
+   "status": "skipped",
+   "why": "--no-rust",
+   "date": "2026-12-26T13:32:44Z",
+   "fingerprint": "5e4e2fea0233c89bf33ff79bd1dfec85c5ae20039b26d9772e48ddb10b4c1070",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "f8385d72ea53e05dcc52b66c3a838ba6a734aa5f",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "68c7cde469f1"
+  }
+ },
+ "sets": {
+  "68c7cde469f1": [
+   "POD22.WBSps.ca/.github/workflows/links.yml",
+   "POD22.WBSps.ca/LICENSE",
+   "POD22.WBSps.ca/NOTICE",
+   "POD22.WBSps.ca/README.md",
+   "POD22.WBSps.ca/TEST.md",
+   "POD22.WBSps.ca/docs/bucket.png",
+   "POD22.WBSps.ca/docs/example.ts",
+   "POD22.WBSps.ca/docs/front-ams-81-5-1-strip.png",
+   "POD22.WBSps.ca/docs/front.png",
+   "POD22.WBSps.ca/docs/pcb.png",
+   "POD22.WBSps.ca/midi/README.md",
+   "POD22.WBSps.ca/midi/profile.json",
+   "POD22.WBSps.ca/module-interface.json",
+   "POD22.WBSps.ca/module.json",
+   "POD22.WBSps.ca/test/check-pod22-ballistics.mjs",
+   "POD22.WBSps.ca/test/golden/loudness.json",
+   "POD22.WBSps.ca/test/module-test.json",
+   "POD22.WBSps.ca/test/run.mjs",
+   "POD22.WBSps.ca/web/pair-frame.ts",
+   "POD22.WBSps.ca/web/pod22-micro.ts",
+   "POD22.WBSps.ca/web/pod22-view.ts",
+   "POD22.WBSps.ca/web/pod22/ballistics.ts",
+   "POD22.WBSps.ca/web/pod22/colors.ts",
+   "POD22.WBSps.ca/web/pod22/dom.ts",
+   "POD22.WBSps.ca/web/pod22/positions.ts",
+   "POD22.WBSps.ca/web/pod22/range-headers.ts",
+   "POD22.WBSps.ca/web/pod22/scale.ts",
+   "POD22.WBSps.ca/web/pod22/svg-shell.ts",
+   "POD22.WBSps.ca/web/surround-pods.ts"
+  ]
+ }
+}
