@@ -5,7 +5,7 @@
  * Why: BS1 did nothing (the hold dot always showed), and the decay used the IEC/DIN PPM (Peak Programme Meter) rates,
  * not the POD-22 rates (24 decibels in 3.0 seconds for Type 2, 24 decibels in 1.5 seconds for Type 1). This check runs
  * computeLit on a model state, without a DOM (Document Object Model).
- * Run: node POD22.WBSps.ca/test/check-pod22-ballistics.mjs (from the XTM (Ward-Beck XTM console); module-test.mjs runs
+ * Run: node SUB MODULE - POD22.WBSps.ca/test/check-pod22-ballistics.mjs (from the XTM (Ward-Beck XTM console); module-test.mjs runs
  * it).
  */
 import { build } from 'rolldown';
