@@ -1,7 +1,7 @@
 {
   "checks": ["node SUB MODULE - POD22.WBSps.ca/test/check-pod22-ballistics.mjs"],
   "views": [
-    {"view": "loudness", "page": {"#pod22Stage .pod-section-silence": 1, "#pod22Stage .pod-section-vu": 1, "#pod22Stage .pod-section-peak": 1, "#pod22Stage .pod-section-distortion": 1}},
+    {"view": "loudness", "page": {"#pod22Stage .pod-section-silence": 0, "#pod22Stage .pod-section-vu": 1, "#pod22Stage .pod-section-peak": 1, "#pod22Stage .pod-section-distortion": 0}},
     {"view": "arpeggio", "selectors": {".rc-arp-tracks .p22m-pair": 4}, "golden": false}
   ],
   "api": [
