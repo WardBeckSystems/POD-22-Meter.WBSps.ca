@@ -24,18 +24,24 @@ const MXL: Record<string, string> = { '#22c55e': '#3b82f6', '#10b981': '#38bdf8'
  */
 export const colorTheme = (): string => {
   if (typeof document === 'undefined' || !document.body) return '';
+  const ink = likeInk();
+  if (ink) return `ink ${ink}`;
   const pick = document.body.dataset.barColors;
   if (pick === 'mxl_blue') return 'mxl';
   if (pick === 'classic') return '';
   return document.body.classList.contains('theme-mxl') ? 'mxl' : '';
 };
+/** Gives Like.audio's ink (html data-like-ink, the shell's logo key), or '' in every other layout. */
+const likeInk = (): string => (typeof document === 'undefined' ? '' : document.documentElement?.dataset.likeInk ?? '');
+/** The first segment of the overload zone (−1 VU): from here up the red, yellow and orange stay under Like.audio's ink. */
+const OVERLOAD_POSITION = 24;
 /** Gives the colour of the active theme. */
 const themed = (colour: string): string => (colorTheme() && MXL[colour]) || colour;
 
 /** Gives the lit colour of segment `position` in the active theme. Why the short name: the XTM's
  *  src/modules/venue/meter-column.ts imports it (tools/expanded_variable_sweep/COORDINATED.md). */
 export function segmentColor(position: number, highestPosition: number): string {
-  return themed(segmentBase(position, highestPosition));
+  return (position < OVERLOAD_POSITION && likeInk()) || themed(segmentBase(position, highestPosition));
 }
 
 /** Gives the lit colour of segment `position` before the theme. */
@@ -53,7 +59,7 @@ function segmentBase(position: number, highestPosition: number): string {
 
 /** Gives the colour of the scale numeral at `position` in the active theme. */
 export function scaleNumberColor(position: number, highestPosition: number): string {
-  return themed(scaleNumberBase(position, highestPosition));
+  return (position < OVERLOAD_POSITION && likeInk()) || themed(scaleNumberBase(position, highestPosition));
 }
 
 /** Gives the colour of the scale numeral at `position` before the theme. */
