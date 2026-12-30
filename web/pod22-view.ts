@@ -42,7 +42,7 @@ export class Pod22View {
   readonly SCALE_EXTENDED: readonly string[] = SCALE_EXTENDED;
   readonly THRESHOLDS_EXTENDED: readonly number[] = THRESHOLDS_EXTENDED;
 
-  extendedLed22: boolean = true;
+  extendedLed22: boolean = false;
   scaleMode: 'log' | 'vu' | 'peak' | 'tp' = 'log';
   decayType: string = 'type2';
   smoothDecibels: [number, number] = [-100, -100];
