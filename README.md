@@ -11,6 +11,102 @@ The **POD-22** of the Ward-Beck XTM: the long LED meter under the dials, both ch
 INFINITE SILENCE through the VU RANGE and PEAK RANGE to the DISTORTION RANGE (PK), its peak hold and decay; and its
 small form, the **micro POD-22** (the AMS-81's vertical VU, the transmitters' and receivers' bars, the 5.1 pods).
 
+## Manual
+
+<!-- made:manual -->
+The same manual is in the console: put the pointer on the module and press **?**.
+
+### POD-22 Stereo Loudness Bar
+
+#### What it is for
+
+The POD-22 is the long bar of lamps below the dials. Use it to see from a distance if a programme is silent, normal, loud or too loud.
+
+#### How it works
+
+The bar has two rows, left above and right below. Each row lights from the left as the sound gets louder. Quiet sound is green, then amber and yellow near 0, and orange to red above it. A single dot stays at the highest lamp for 1.5 s, then it falls. The bar reads the selected input. The DR knob does not change it.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **INFINITE SILENCE** | Below the dials, above the buckets. Lights when there is no sound, or almost none. It shows only with the long scale. |
+| 2 | **VU RANGE** | Below the dials, above the buckets. Shows the normal level of speech and music, up to 0. It is green, then amber and yellow. |
+| 3 | **PEAK RANGE** | Below the dials, above the buckets. Shows loud parts, from +1 to +14. |
+| 4 | **DISTORTION RANGE and PK** | Below the dials, above the buckets. Show a level that is too high. PK lights when the sound clips. |
+| 5 | **SCALE** | In SETTINGS, METERS, BAR. Selects what the bar measures: LOG (short loudness), VU, PEAK or TRUE PK. It starts at LOG. |
+| 6 | **DECAY** | In SETTINGS, METERS, BAR. Selects how fast the lamps fall: 24 dB in 3 s, or 24 dB in 1.5 s. It starts at 3 s. |
+| 7 | **HOLD 1.5 S** | In SETTINGS, METERS, BAR. Turns the dot that keeps the highest level on or off. |
+| 8 | **−100 … +22** | In SETTINGS, METERS, BAR. Selects the long scale, with INFINITE SILENCE and DISTORTION RANGE. |
+| 9 | **COLOURS and LED METRIC** | In SETTINGS, METERS, BAR. Select the colours of the lamps and what the small display shows. |
+| 10 | **SACN DMX** | In SETTINGS, METERS, BAR. Sends each lamp as a light over the network. See the module Meters sACN. |
+
+#### How to check a programme from across the room
+
+1. Hold the key of INPUT 1 to open the list of inputs.
+2. Pick the source that you want to see.
+3. Look at the VU RANGE while people speak.
+4. Look at the PEAK RANGE in the loud parts.
+5. Turn the source down when PK lights.
+
+**Result:** Speech stays in the VU RANGE, loud parts go into the PEAK RANGE, and PK stays dark.
+
+#### How to make silence visible
+
+1. Open SETTINGS and go to METERS, BAR.
+2. Select −100 … +22.
+3. Go back to the console and stop the source.
+
+**Result:** INFINITE SILENCE lights when the sound is gone.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| No lamp lights. | No input is selected, or the source is silent. | Hold the key of INPUT 1 and pick a source that plays. |
+| The bar does not agree with the needles. | The bar starts at LOG and does not follow DR. The needles use another law. | Select VU at SCALE in SETTINGS and set DR to 0. |
+| PK lights again and again. | The source clips. | Turn the source down before it comes into the console. |
+
+#### Good to know
+
+- Hold the end of the scale to open the circuit board. The key SACN DMX OUTPUT is on that board.
+
+### AMS-81 5.1 Strip
+
+#### What it is for
+
+The AMS-81 shows the six channels of a surround programme side by side. Use it to see that each channel of a 5.1 mix is there and in its correct place.
+
+#### How it works
+
+The strip stands to the right of PK on the POD-22. It has three pairs of bars. The levels of the six channels come from the Audio Tap: from the 5.1 flow that you selected, or from the 5.1 bus of the console. A stereo source lights only the first pair.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **L and R** | To the right of PK, above the buckets. Show the front left and the front right channel. |
+| 2 | **C and LFE** | To the right of PK, above the buckets. Show the centre channel, which has the speech, and the low effects channel. |
+| 3 | **Ls and Rs** | To the right of PK, above the buckets. Show the left and the right surround channel. |
+
+#### How to check the channel order of a 5.1 programme
+
+1. Start the Ward-Beck Audio Tap.
+2. Hold the key of INPUT 1 and pick the 5.1 flow.
+3. Ask the sender to play a tone on one channel after the other.
+4. Watch which bar lights for each tone.
+
+**Result:** The bars light in the order L, R, C, LFE, Ls, Rs.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| Only L and R light. | The source is stereo. | Pick a flow that has six channels. |
+| No bar lights with a 5.1 flow. | The Audio Tap does not run, so the page does not get the six levels. | Start the Ward-Beck Audio Tap. |
+| The names below the bars are CPU, RAM, LOAD and SWAP. | The strip shows the load of the computer. It does this after the coffee cup is filled and gone. | Read the six channels on the 5.1 bus of the console. |
+<!-- /made:manual -->
+
 ## Front
 
 <!-- made:front -->

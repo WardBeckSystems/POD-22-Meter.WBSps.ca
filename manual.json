@@ -1,0 +1,177 @@
+{
+  "modules": [
+    {
+      "model": "POD-22",
+      "name": "Stereo Loudness Bar",
+      "purpose": "The POD-22 is the long bar of lamps below the dials. Use it to see from a distance if a programme is silent, normal, loud or too loud.",
+      "works": "The bar has two rows, left above and right below. Each row lights from the left as the sound gets louder. Quiet sound is green, then amber and yellow near 0, and orange to red above it. A single dot stays at the highest lamp for 1.5 s, then it falls. The bar reads the selected input. The DR knob does not change it.",
+      "controls": [
+        {
+          "name": "INFINITE SILENCE",
+          "where": "Below the dials, above the buckets",
+          "does": "Lights when there is no sound, or almost none. It shows only with the long scale.",
+          "match": [
+            ".pod-section-silence"
+          ]
+        },
+        {
+          "name": "VU RANGE",
+          "where": "Below the dials, above the buckets",
+          "does": "Shows the normal level of speech and music, up to 0. It is green, then amber and yellow.",
+          "match": [
+            ".pod-section-vu"
+          ]
+        },
+        {
+          "name": "PEAK RANGE",
+          "where": "Below the dials, above the buckets",
+          "does": "Shows loud parts, from +1 to +14.",
+          "match": [
+            ".pod-section-peak"
+          ]
+        },
+        {
+          "name": "DISTORTION RANGE and PK",
+          "where": "Below the dials, above the buckets",
+          "does": "Show a level that is too high. PK lights when the sound clips.",
+          "match": [
+            ".pod-section-distortion"
+          ]
+        },
+        {
+          "name": "SCALE",
+          "where": "In SETTINGS, METERS, BAR",
+          "does": "Selects what the bar measures: LOG (short loudness), VU, PEAK or TRUE PK. It starts at LOG."
+        },
+        {
+          "name": "DECAY",
+          "where": "In SETTINGS, METERS, BAR",
+          "does": "Selects how fast the lamps fall: 24 dB in 3 s, or 24 dB in 1.5 s. It starts at 3 s."
+        },
+        {
+          "name": "HOLD 1.5 S",
+          "where": "In SETTINGS, METERS, BAR",
+          "does": "Turns the dot that keeps the highest level on or off."
+        },
+        {
+          "name": "−100 … +22",
+          "where": "In SETTINGS, METERS, BAR",
+          "does": "Selects the long scale, with INFINITE SILENCE and DISTORTION RANGE."
+        },
+        {
+          "name": "COLOURS and LED METRIC",
+          "where": "In SETTINGS, METERS, BAR",
+          "does": "Select the colours of the lamps and what the small display shows."
+        },
+        {
+          "name": "SACN DMX",
+          "where": "In SETTINGS, METERS, BAR",
+          "does": "Sends each lamp as a light over the network. See the module Meters sACN."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "check a programme from across the room",
+          "steps": [
+            "Hold the key of INPUT 1 to open the list of inputs.",
+            "Pick the source that you want to see.",
+            "Look at the VU RANGE while people speak.",
+            "Look at the PEAK RANGE in the loud parts.",
+            "Turn the source down when PK lights."
+          ],
+          "result": "Speech stays in the VU RANGE, loud parts go into the PEAK RANGE, and PK stays dark."
+        },
+        {
+          "title": "make silence visible",
+          "steps": [
+            "Open SETTINGS and go to METERS, BAR.",
+            "Select −100 … +22.",
+            "Go back to the console and stop the source."
+          ],
+          "result": "INFINITE SILENCE lights when the sound is gone."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "No lamp lights.",
+          "cause": "No input is selected, or the source is silent.",
+          "remedy": "Hold the key of INPUT 1 and pick a source that plays."
+        },
+        {
+          "sign": "The bar does not agree with the needles.",
+          "cause": "The bar starts at LOG and does not follow DR. The needles use another law.",
+          "remedy": "Select VU at SCALE in SETTINGS and set DR to 0."
+        },
+        {
+          "sign": "PK lights again and again.",
+          "cause": "The source clips.",
+          "remedy": "Turn the source down before it comes into the console."
+        }
+      ],
+      "notes": [
+        "Hold the end of the scale to open the circuit board. The key SACN DMX OUTPUT is on that board."
+      ]
+    },
+    {
+      "model": "AMS-81",
+      "name": "5.1 Strip",
+      "purpose": "The AMS-81 shows the six channels of a surround programme side by side. Use it to see that each channel of a 5.1 mix is there and in its correct place.",
+      "works": "The strip stands to the right of PK on the POD-22. It has three pairs of bars. The levels of the six channels come from the Audio Tap: from the 5.1 flow that you selected, or from the 5.1 bus of the console. A stereo source lights only the first pair.",
+      "controls": [
+        {
+          "name": "L and R",
+          "where": "To the right of PK, above the buckets",
+          "does": "Show the front left and the front right channel.",
+          "match": [
+            "#pod22Wrap .p22-51 .p22m-pair:nth-child(1)"
+          ]
+        },
+        {
+          "name": "C and LFE",
+          "where": "To the right of PK, above the buckets",
+          "does": "Show the centre channel, which has the speech, and the low effects channel.",
+          "match": [
+            "#pod22Wrap .p22-51 .p22m-pair:nth-child(2)"
+          ]
+        },
+        {
+          "name": "Ls and Rs",
+          "where": "To the right of PK, above the buckets",
+          "does": "Show the left and the right surround channel.",
+          "match": [
+            "#pod22Wrap .p22-51 .p22m-pair:nth-child(3)"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "check the channel order of a 5.1 programme",
+          "steps": [
+            "Start the Ward-Beck Audio Tap.",
+            "Hold the key of INPUT 1 and pick the 5.1 flow.",
+            "Ask the sender to play a tone on one channel after the other.",
+            "Watch which bar lights for each tone."
+          ],
+          "result": "The bars light in the order L, R, C, LFE, Ls, Rs."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "Only L and R light.",
+          "cause": "The source is stereo.",
+          "remedy": "Pick a flow that has six channels."
+        },
+        {
+          "sign": "No bar lights with a 5.1 flow.",
+          "cause": "The Audio Tap does not run, so the page does not get the six levels.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        },
+        {
+          "sign": "The names below the bars are CPU, RAM, LOAD and SWAP.",
+          "cause": "The strip shows the load of the computer. It does this after the coffee cup is filled and gone.",
+          "remedy": "Read the six channels on the 5.1 bus of the console."
+        }
+      ]
+    }
+  ]
+}
