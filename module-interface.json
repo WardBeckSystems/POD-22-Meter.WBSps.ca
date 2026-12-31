@@ -4,10 +4,11 @@
   "path": "SUB MODULE - POD22.WBSps.ca",
   "shell": {
     "repository": "https://github.com/WardBeckSystems/XTM.WBSps.ca.git",
-    "commit": "a9f051b65b3c317d087279e534c4ec13c90a34f0"
+    "commit": "d7855b03d3ea590b244603b2b699bb0d1f0e24db"
   },
   "takes": {
     "shell": [
+      "SUB",
       "src/models/xtm-model",
       "src/types/telemetry",
       "src/views/xtm/lib/wbs-logo"
