@@ -20,8 +20,8 @@ export function pairFrame(levels: ChannelLevels | null, left: number, right: num
   const rms = (channel: number) => (levels && Number.isFinite(levels.rms[channel]) ? levels.rms[channel]! : -120);
   const peak = (channel: number) => (levels && Number.isFinite(levels.peak[channel]) ? levels.peak[channel]! : -120);
   return {
-    vu: [0, 0], ppm: [0, 0], vuDb: [rms(left) + 18, rms(right) + 18], ppmDb: [peak(left) + 18, peak(right) + 18],
-    dbfs: [rms(left), rms(right), -120, -120], lufs: { m: -70, s: -70, i: -70, lra: 0 }, rmsDb: [rms(left), rms(right)],
+    vu: [0, 0], ppm: [0, 0], vuDecibels: [rms(left) + 18, rms(right) + 18], ppmDecibels: [peak(left) + 18, peak(right) + 18],
+    dbfs: [rms(left), rms(right), -120, -120], lufs: { momentary: -70, shortTerm: -70, integrated: -70, lra: 0 }, rmsDecibels: [rms(left), rms(right)],
     phaseCorrelation: 0, phaseLed: 0, peak: [peak(left) >= -0.1, peak(right) >= -0.1], hasAudio: !!levels,
   };
 }

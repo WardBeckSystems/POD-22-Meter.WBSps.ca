@@ -31,7 +31,7 @@ function state(peakHold, decayType) {
   };
 }
 /** Gives a frame of levels: the decibels full scale (VU mode: +18 = the bar decibels) and the PPM decibels of the hold. */
-const frame = (dbfs, ppm) => ({ dbfs: [dbfs, dbfs], ppmDb: [ppm, ppm], peak: [false, false] });
+const frame = (dbfs, ppm) => ({ dbfs: [dbfs, dbfs], ppmDecibels: [ppm, ppm], peak: [false, false] });
 /** Gives the highest lit position of row 0, or -Infinity. */
 const top = (lit) => Math.max(-Infinity, ...Object.entries(lit[0]).filter(([, isLit]) => isLit).map(([position]) => Number(position)));
 

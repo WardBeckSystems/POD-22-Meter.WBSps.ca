@@ -50,8 +50,8 @@ export function frameSeconds(now: number, lastTime: number): number {
 function targetDecibelsFor(state: Pod22RuntimeState, levels: MeterFrameTelemetry, channel: number): number {
   let targetDecibels = -90;
   if (state.scaleMode === 'log') {
-    if (levels.lufs && levels.lufs.mL !== undefined) {
-      const momentary = channel === 0 ? levels.lufs.mL : levels.lufs.mR;
+    if (levels.lufs && levels.lufs.momentaryLeft !== undefined) {
+      const momentary = channel === 0 ? levels.lufs.momentaryLeft : levels.lufs.momentaryRight;
       if (momentary !== undefined && Number.isFinite(momentary) && momentary > -59) {
         targetDecibels = momentary + 24;
       }
@@ -62,11 +62,11 @@ function targetDecibelsFor(state: Pod22RuntimeState, levels: MeterFrameTelemetry
     const dbfs = levels.dbfs ? (levels.dbfs[channel] ?? -90) : -90;
     targetDecibels = Number.isFinite(dbfs) ? dbfs + 18 : -90;
   } else if (state.scaleMode === 'peak') {
-    targetDecibels = levels.ppmDb[channel] ?? -90;
+    targetDecibels = levels.ppmDecibels[channel] ?? -90;
   } else if (state.scaleMode === 'tp') {
     // True peak on the same alignment as 'vu' (0 decibels true peak = +18 on the scale): inter-sample overs show
     // (issue #116).
-    const truePeak = levels.tp ? (levels.tp[channel] ?? -90) : (levels.dbfs ? (levels.dbfs[channel] ?? -90) : -90);
+    const truePeak = levels.truePeak ? (levels.truePeak[channel] ?? -90) : (levels.dbfs ? (levels.dbfs[channel] ?? -90) : -90);
     targetDecibels = Number.isFinite(truePeak) ? truePeak + 18 : -90;
   }
   return targetDecibels;
@@ -145,8 +145,8 @@ export function computeLit(
       let updatedHeld = -1;
       if (state.peakHold) {
         // In true peak mode the dot holds the true peak, else the PPM peak.
-        const truePeakHold = state.scaleMode === 'tp' && levels.tp ? (levels.tp[channel] ?? -108) + 18 : null;
-        updatedHeld = updatePeakHold(state, channel, truePeakHold ?? levels.ppmDb[channel] ?? -90);
+        const truePeakHold = state.scaleMode === 'tp' && levels.truePeak ? (levels.truePeak[channel] ?? -108) + 18 : null;
+        updatedHeld = updatePeakHold(state, channel, truePeakHold ?? levels.ppmDecibels[channel] ?? -90);
       } else {
         state.heldPeak[channel] = -1;
         state.holdTimer[channel] = 0;
@@ -158,8 +158,8 @@ export function computeLit(
       // The peak clip lamp (the overload and distortion limit).
       const clipThreshold = state.extendedLed22 ? 22 : 14;
       // In true peak mode an inter-sample over (> 0 decibels true peak) lights it too (issue #116).
-      const isPeak = levels.peak[channel] || (state.scaleMode === 'tp' && (levels.tp?.[channel] ?? -90) > 0);
-      if (rowLit && (isPeak || (levels.ppmDb[channel] ?? -90) >= clipThreshold)) {
+      const isPeak = levels.peak[channel] || (state.scaleMode === 'tp' && (levels.truePeak?.[channel] ?? -90) > 0);
+      if (rowLit && (isPeak || (levels.ppmDecibels[channel] ?? -90) >= clipThreshold)) {
         rowLit[state.highestPosition] = true;
       }
     }
