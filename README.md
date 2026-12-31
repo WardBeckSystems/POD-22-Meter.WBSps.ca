@@ -133,21 +133,7 @@ Hold the end of the scale, at PK, for 0.6 s: the board opens.
 <!-- made:use -->
 Open the XTM at [#loudness](https://xtm.wbsps.ca/#loudness).
 
-**POD-22 Stereo Loudness Bar**
-
-1. HOLD input key 1 to open the list.
-2. PICK a source with music.
-3. WATCH VU RANGE light at a normal level.
-4. WATCH PEAK RANGE light on loud parts.
-5. WATCH DISTORTION RANGE. Light there means too loud.
-
-**AMS-81 5.1 Strip**
-
-1. HOLD input key 1 to open the list.
-2. PICK a 5.1 flow in the list.
-3. WATCH L and R on the first pair.
-4. WATCH C and LFE on the second pair.
-5. WATCH Ls and Rs on the last pair.
+The steps of each job are in the [Manual](#manual).
 <!-- /made:use -->
 
 The steps are in [module.json](module.json). The POD-22 has no module of its own: it is the row
